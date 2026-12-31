@@ -1,0 +1,8 @@
+/dist/
+/bainer-private/
+**/settings.php
+*.key
+*.p8
+*.pem
+*.zip
+/vendor/

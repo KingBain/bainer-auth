@@ -1,0 +1,25 @@
+name: WHC deployment packages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, curl, dom, gmp, intl, mbstring, openssl, pdo_mysql, pdo_sqlite, simplexml, xml
+          tools: composer:v2
+          coverage: none
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bainer-auth-packages
+          path: dist/
+          if-no-files-found: error
