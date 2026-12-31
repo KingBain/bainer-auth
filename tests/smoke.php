@@ -4,8 +4,8 @@ declare(strict_types=1);
 // Used by build.sh only, in its private temporary staging directory.
 $app = realpath($argv[1]);
 $dir = dirname($app) . '/bainer-private';
-if (file_exists($dir) || !mkdir($dir, 0700)) throw new RuntimeException('Use a fresh build tree.');
-$settings = require dirname($app) . '/settings.example.php';
+if (!is_file($dir . "/blocked.txt") || file_exists($dir . "/settings.php") || file_exists($dir . "/ready")) throw new RuntimeException('Use a fresh build tree.');
+$settings = require $dir . '/settings.example.php';
 $settings['email'] = 'offline@example.org';
 $settings['username'] = $settings['password'] = 'offline';
 $settings['dsn'] = "sqlite:$dir/smoke.db";

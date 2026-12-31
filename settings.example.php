@@ -1,5 +1,5 @@
 <?php
-// Save as bainer-private/settings.php outside ALL web roots. Use single quotes.
+// Save as bainer-private/settings.php only after both blocked.txt probes return HTTP 403. Use single quotes.
 return [
     'email' => '', // Administrator contact
     'dsn' => 'mysql:host=localhost;dbname=CHANGE_ME;charset=utf8mb4',
