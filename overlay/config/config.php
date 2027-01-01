@@ -28,6 +28,10 @@ $config = array_replace($config, [
     'session.phpsession.savepath' => dirname(__DIR__) . '/var/sessions',
     'trusted.url.domains' => ['auth.bainer.ca', 'accounts.google.com', 'login.microsoftonline.com', 'appleid.apple.com'],
     'enable.saml20-idp' => false,
+    'theme.controller' => \SimpleSAML\Module\accessui\Branding::class,
+    'accessui.clients' => $settings['branding'] ?? [
+        '_68b651998f3f4b093f51b7cc582f1b2156cac0d266' => 'velo514',
+    ],
     'theme.use' => 'accessui:modern',
     'language.available' => ['fr', 'en'],
     'language.default' => 'fr',

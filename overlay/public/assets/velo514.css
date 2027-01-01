@@ -1,0 +1,10 @@
+body {
+  --accent: #006669;
+  background: url("/assets/montreal.svg") center bottom / auto min(55vh, 520px) repeat-x,
+    linear-gradient(#12395d, #326d86 48%, #ffc178 85%);
+}
+main { border-top: 5px solid #ffc65c; }
+strong { gap: .6rem; font-size: 1.2rem; letter-spacing: -.04em; }
+@media (prefers-color-scheme: dark) {
+  body { --accent: #68edd7; }
+}

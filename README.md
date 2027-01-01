@@ -48,3 +48,17 @@ Use [OIDC clients](https://auth.bainer.ca/module.php/oidc/admin/clients) to regi
 Build from a clean checkout using Git, PHP 8.4 with the above modules plus PDO SQLite for tests, Composer 2, Bash, tar, zip and unzip. Run `bash build.sh`. The build verifies the upstream commit, installs locked dependencies, audits packages, packs an untouched runtime, tests disposable SQLite migrations, subject separation and provider requests, then tests the ZIPs. No provider credentials are used in these tests. Test real login, logout, MariaDB and client consent on the host before production.
 
 Keep credentials outside the repository. To upgrade, back up the database and bainer-private, stage the new ZIP outside the live site. Replace the application and public files during maintenance, preserving bainer-private, all three access files and any WHC PHP handler directives. Repeat both HTTP checks, rerun migrations and recheck login. Never leave backups or extracted source in the document root. Keep the previous database snapshot with the old application for rollback. Rebuild for upstream security updates. The main package uses the upstream [SimpleSAMLphp](https://github.com/simplesamlphp/simplesamlphp/tree/v2.5.6) project manifest with development dependencies removed and federation providers added. Retain upstream licenses when redistributing.
+
+## Sign-in branding and language
+
+The MultiAuth picker reads the OIDC client's identifier from the saved MultiAuth state for this request. The default mapping in overlay/config/config.php uses the public client ID from the Vélo 514 backend PKCE example. Compare it with the client ID registered in OIDC administration. To replace the mapping, add this entry to the returned array in bainer-private/settings.php using the registered public ID.
+
+```php
+'branding' => ['YOUR_REGISTERED_CLIENT_ID' => 'velo514'],
+```
+
+Use an empty array to disable app branding. Unknown clients and logout stay neutral. The mapping only affects presentation. The diagnostic callback shares branding when it uses the same client.
+
+Edit overlay/modules/accessui/locales/{fr,en}/LC_MESSAGES/accessui.po to change the copy. Keep message IDs and %provider% intact. SSP reads PO files directly. The Vélo 514 colours and artwork are in overlay/public/assets/velo514.css, velo514-mark.svg and montreal.svg.
+
+For a theme-only upgrade from PR #1, back up the current files outside the web root. From the built WHC ZIP install assets/ and bainer-auth/modules/accessui/ before updating bainer-auth/config/config.php. Preserve local settings and keys. Start a fresh login with the mapped client and an unmapped client, switch languages and verify the provider choices. Restore the prior theme files and config together to roll back.

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 140" width="360" height="140" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="lights" width="6" height="8" patternUnits="userSpaceOnUse">
+      <path fill="#ffd488" d="M0 0h2v2H0z"/><path fill="#6ebfc6" d="M3 4h2v2H3z"/>
+    </pattern>
+    <path id="city" d="M0 118V92h14V80h12v16h18V85h14v15h20V89h16V70h14v18h12V60h4v-5h8v5h4v34h6V79h15V48h5v-6h12v6h5v46h8V68h16v20h8v-8h13v18h21V82h10v16h24V87h14v18h31V90h9v12h18V92h19v26z"/>
+  </defs>
+  <path fill="#ffc478" d="M255 32h16v4h6v6h4v16h-4v6h-6v4h-16v-4h-6v-6h-4V42h4v-6h6z"/>
+  <path fill="#ffd7aa" d="M18 31h14v-4h12v4h18v3H18zm182-10h17v-4h20v4h8v3h-45z"/>
+  <path fill="#335673" d="M0 90h12v-6h12v-6h8v-5h10v-6h12v-4h24v4h12v4h14v5h22v5h31v28H0z"/>
+  <path fill="#ffe5a8" d="M63 47h2v16h-2zm-5 5h12v2H58z"/>
+  <use href="#city" fill="#12364f"/><use href="#city" fill="url(#lights)" opacity=".7"/>
+  <path stroke="#08283e" stroke-width="3" fill="none" d="M200 106h160M228 118V77l20 23h52l20-23v41M207 105l21-28m92 0 22 28M248 100v6m52-6v6"/>
+  <path fill="#104661" d="M0 118h360v22H0z"/>
+  <path stroke="#52b2be" d="M8 124h46m-25 6h41m20-8h38m82 12h45m26-8h27m15 6h25"/>
+  <path stroke="#ffb675" d="M139 121h36m-24 4h18m76-3h39m-30 5h20m-13 5h9"/>
+</svg>

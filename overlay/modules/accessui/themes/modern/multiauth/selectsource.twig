@@ -1,7 +1,7 @@
 {% extends "access.twig" %}
-{% set pagetitle = currentLanguage == 'fr' ? 'Connexion' : 'Sign in' %}
+{% set pagetitle = accessBrand == 'velo514' ? ('Welcome to Vélo 514'|trans) : ('Sign in'|trans) %}
 {% block panel %}
-  <p>{{ fr ? 'Choisissez un compte pour continuer.' : 'Choose an account to continue.' }}</p>
+  <p>{{ velo ? ('Sign in to save your rides and compete with other cyclists.'|trans) : ('Choose an account to continue.'|trans) }}</p>
   <form method="get" class="providers">
     <input type="hidden" name="AuthState" value="{{ authstate }}">
     {% for key, source in sources %}
@@ -19,7 +19,7 @@
             <path fill="#00a4ef" d="M0 11h10v10H0z"/><path fill="#ffb900" d="M11 11h10v10H11z"/>
           </svg>
         {% endif %}
-        {{ source.text is defined ? source.text|translateFromArray : key }}
+        {{ 'Continue with %provider%'|trans|replace({'%provider%': key|capitalize}) }}
       </button>
       {% if source.help is defined %}<small>{{ source.help|translateFromArray }}</small>{% endif %}
     {% endfor %}

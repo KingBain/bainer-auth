@@ -36,4 +36,27 @@ foreach (['multiauth:selectsource.twig', 'oidc:logout.twig', 'access.twig'] as $
     $template = new SimpleSAML\XHTML\Template(SimpleSAML\Configuration::getInstance(), $view);
     $template->compile();
 }
+use SimpleSAML\Module\accessui\Branding;
+use SimpleSAML\Module\multiauth\Auth\Source\MultiAuth;
+
+$clients = ['registered' => 'velo514', 'unsupported' => 'unlisted'];
+$state = [MultiAuth::AUTHID => 'riders', 'Destination' => ['entityid' => 'registered']];
+$_GET['client_id'] = 'registered';
+foreach ([
+    [$state, 'velo514'],
+    [[], 'default'],
+    [['Destination' => ['entityid' => 'other']] + $state, 'default'],
+    [['Destination' => ['entityid' => 'unsupported']] + $state, 'default'],
+    [[MultiAuth::AUTHID => 'admin'] + $state, 'default'],
+] as [$input, $expected]) {
+    if (Branding::resolve($input, $clients) !== $expected) throw new RuntimeException('Incorrect branding.');
+}
+unset($_GET['client_id']);
+foreach (['fr', 'en'] as $language) {
+    $file = "$app/modules/accessui/locales/$language/LC_MESSAGES/accessui.po";
+    $catalogue = (new Gettext\Loader\PoLoader())->loadFile($file);
+    foreach (['accessui.switch_language', 'Welcome to Vélo 514', 'Continue with %provider%'] as $key) {
+        if (!$catalogue->find(null, $key)?->getTranslation()) throw new RuntimeException("Missing $language $key");
+    }
+}
 echo "Offline smoke checks passed.\n";

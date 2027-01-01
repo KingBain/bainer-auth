@@ -1,0 +1,34 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "accessui.switch_language"
+msgstr "English"
+
+msgid "Sign in"
+msgstr "Connexion"
+
+msgid "Welcome to Vélo 514"
+msgstr "Bienvenue sur Vélo 514"
+
+msgid "Sign in to save your rides and compete with other cyclists."
+msgstr "Connectez-vous pour enregistrer vos sorties et affronter d’autres cyclistes."
+
+msgid "Choose an account to continue."
+msgstr "Choisissez un compte pour continuer."
+
+msgid "Continue with %provider%"
+msgstr "Continuer avec %provider%"
+
+msgid "Signed out"
+msgstr "Déconnexion réussie"
+
+msgid "Sign-out failed"
+msgstr "Échec de la déconnexion"
+
+msgid "You can close this window."
+msgstr "Vous pouvez fermer cette fenêtre."
+
+msgid "The session was not found or has expired."
+msgstr "La session est introuvable ou a expiré."
