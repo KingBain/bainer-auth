@@ -3,12 +3,13 @@
 {% set pagetitle = currentLanguage == 'fr' ? 'Identité visuelle' : 'Branding & Themes' %}
 {% block preload %}
   <link rel="stylesheet" href="{{ asset('css/admin.css', 'admin') }}">
-  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="{{ accessAssets }}portal.css">
+  {% if accessPreview %}<link rel="stylesheet" href="{{ accessPreview }}">{% endif %}
 {% endblock %}
 {% block content %}
   {% include '@admin/includes/menu.twig' %}
   <section class="editor" lang="en">{{ editorForm }}</section>
 {% endblock %}
 {% block postload %}
-  <script defer src="/assets/editor.js"></script>
+  <script defer src="{{ accessAssets }}editor.js"></script>
 {% endblock %}

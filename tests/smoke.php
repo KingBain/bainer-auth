@@ -49,13 +49,13 @@ foreach ([
     [['Destination' => ['entityid' => 'unsupported']] + $state, 'default'],
     [[MultiAuth::AUTHID => 'admin'] + $state, 'default'],
 ] as [$input, $expected]) {
-    if (Branding::resolve($input, $clients) !== $expected) throw new RuntimeException('Incorrect branding.');
+    if (Branding::resolve($input, $clients, ['velo514'=>true], 'default', 'riders') !== $expected) throw new RuntimeException('Incorrect branding.');
 }
 unset($_GET['client_id']);
 foreach (['fr', 'en'] as $language) {
     $file = "$app/modules/accessui/locales/$language/LC_MESSAGES/accessui.po";
     $catalogue = (new Gettext\Loader\PoLoader())->loadFile($file);
-    foreach (['accessui.switch_language', 'Welcome to Vélo 514', 'Continue with %provider%'] as $key) {
+    foreach (['accessui.switch_language', 'Continue with %provider%'] as $key) {
         if (!$catalogue->find(null, $key)?->getTranslation()) throw new RuntimeException("Missing $language $key");
     }
 }
@@ -70,7 +70,7 @@ $input['useaccent'] = 'on';
 $input['accent'] = '#226644';
 Themes::save($catalog, 'default', $input, []);
 $saved = Themes::load();
-if ($saved['default'] !== 'club' || Branding::resolve($state, $saved['clients'], $saved['themes']) !== 'club'
+if ($saved['default'] !== 'club' || Branding::resolve($state, $saved['clients'], $saved['themes'], 'default', 'riders') !== 'club'
     || !is_file("$dir/branding/" . basename($saved['themes']['club']['css']))) {
     throw new RuntimeException('Theme persistence failed.');
 }
@@ -101,7 +101,7 @@ $menu = new SimpleSAML\Module\admin\Controller\Menu();
 $menu->addOption('logout', '/logout-test', 'Log out');
 $menu->insert($editor);
 $editorHtml = $editor->getTwig()->render('branding.twig', $editor->data + $context);
-foreach (['gateway-brand', 'frontpage-menu', '/admin/test', '/logout-test', '/admin/branding" aria-current="page"', 'id="settings"'] as $marker) {
+foreach (['gateway-brand', 'frontpage-menu', '/admin/test', '/logout-test', '/accessui/branding" aria-current="page"', 'id="settings"'] as $marker) {
     if (!str_contains($editorHtml, $marker)) throw new RuntimeException("Missing editor navigation: $marker");
 }
 echo "Offline smoke checks passed.\n";

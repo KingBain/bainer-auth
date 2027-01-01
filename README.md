@@ -13,6 +13,17 @@ OpenID Connect provider for **https://auth.bainer.ca** on WHC shared hosting. Th
 - `webroot/` contains the public dispatcher and rewrite rules.
 - The root Composer files define the gateway dependencies for a staged SSP application. The Composer files inside `ssP/` describe upstream alone. Running Composer in the repository root will not assemble the gateway.
 
+## Standalone modules
+
+Download individual ZIPs from [Releases](https://github.com/KingBain/bainer-auth/releases) once published, or copy either folder directly into a configured SSP installation.
+
+- [Access UI](modules/accessui/README.md) includes the bilingual theme, assets and branding editor.
+- [Social Login](modules/sociallogin/README.md) maps OAuth subjects to provider-specific UIDs.
+
+The [module workflow](.github/workflows/module-zips.yml) tests each extracted archive on unpatched SSP. Manual runs provide both ZIPs as a workflow artifact. Publishing a GitHub release attaches the two ZIPs separately. These archives contain module source only.
+
+For the gateway, stage both module directories with the matching overlay and webroot. The gateway keeps its existing private branding directory and redirects old editor and media links. The native editor URL on the patched gateway is `/accessui/branding`. Site artwork and custom styles remain in the overlay.
+
 ## Previous WHC packages
 
 The installation and administration notes below apply to existing WHC packages. The old `app-whc-public.zip` included the runtime and dependencies. The old `app-source-public.zip` contained packaging sources only.

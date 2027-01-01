@@ -1,0 +1,13 @@
+accessui-branding:
+  path: /branding
+  defaults:
+    _controller: 'SimpleSAML\Module\accessui\Controller\Editor::edit'
+  methods: [GET, POST]
+
+accessui-media:
+  path: /media/{file}
+  requirements:
+    file: '[a-f0-9]{64}\.(?:png|css)'
+  defaults:
+    _controller: 'SimpleSAML\Module\accessui\Controller\Editor::media'
+  methods: [GET]

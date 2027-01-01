@@ -29,6 +29,20 @@ $config = array_replace($config, [
     'trusted.url.domains' => ['auth.bainer.ca', 'accounts.google.com', 'login.microsoftonline.com', 'appleid.apple.com'],
     'enable.saml20-idp' => false,
     'theme.controller' => \SimpleSAML\Module\accessui\Branding::class,
+    'accessui.storage' => $private . '/branding',
+    'accessui.source' => 'riders',
+    'accessui.oidc' => true,
+    'accessui.previewCss' => '/assets/preview.css',
+    'accessui.styles' => ['velo514' => '/assets/velo514.css'],
+    'accessui.themes' => [
+        'default' => ['name' => 'auth.bainer.ca'],
+        'velo514' => [
+            'name'=>'Vélo 514', 'logo'=>'/assets/velo514-mark.svg', 'favicon'=>'/assets/velo514-mark.svg',
+            'enTitle'=>'Welcome to Vélo 514', 'frTitle'=>'Bienvenue sur Vélo 514',
+            'enText'=>'Sign in to save your rides and compete with other cyclists.',
+            'frText'=>'Connectez-vous pour enregistrer vos sorties et affronter d’autres cyclistes.',
+        ],
+    ],
     'accessui.clients' => $settings['branding'] ?? [
         '_68b651998f3f4b093f51b7cc582f1b2156cac0d266' => 'velo514',
     ],

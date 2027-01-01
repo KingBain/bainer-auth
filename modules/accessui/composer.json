@@ -1,0 +1,15 @@
+{
+    "name": "kingbain/simplesamlphp-module-accessui",
+    "description": "Bilingual sign-in theme and branding editor for SimpleSAMLphp",
+    "type": "simplesamlphp-module",
+    "license": "LGPL-2.1-or-later",
+    "require": {
+        "php": "^8.3",
+        "ext-gd": "*",
+        "ext-mbstring": "*",
+        "simplesamlphp/composer-module-installer": "^1.7",
+        "simplesamlphp/simplesamlphp": "^2.5.6"
+    },
+    "autoload": {"psr-4": {"SimpleSAML\\Module\\accessui\\": "src/"}},
+    "scripts": {"test": "@php tests/run.php"}
+}

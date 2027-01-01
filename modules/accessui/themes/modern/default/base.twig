@@ -11,13 +11,13 @@
     <meta name="robots" content="noindex, nofollow">
     {{ include('_head.twig', {includedFrom: 'base'}, ignore_missing = true) }}
     {% block preload %}{% endblock %}
-    <link rel="stylesheet" href="/assets/palette.css">
-    {% if accessBrand == 'velo514' %}<link rel="stylesheet" href="/assets/velo514.css">{% endif %}
-    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="{{ accessAssets }}palette.css">
+    {% if accessStyle %}<link rel="stylesheet" href="{{ accessStyle }}">{% endif %}
+    <link rel="stylesheet" href="{{ accessAssets }}site.css">
     {% if skin.css %}<link rel="stylesheet" href="{{ skin.css }}">{% endif %}
     {% if skin.favicon %}<link rel="icon" href="{{ skin.favicon }}">{% endif %}
   </head>
-  <body class="gateway {{ skin.mode }}{% if accessBrand == 'velo514' %} skyline{% endif %}" id="{{ templateId }}">
+  <body class="gateway {{ skin.mode }}{% if accessStyle %} skyline{% endif %}" id="{{ templateId }}">
     <div id="layout" class="gateway-panel">
     {% block header %}{% include "_header.twig" %}{% endblock %}
       <main>
@@ -30,7 +30,7 @@
       </main>
       {% block footer %}<footer class="gateway-footer">
         <span>{{ currentLanguage == 'fr' ? 'Service de connexion' : 'Sign-in service' }}</span>
-        <a href="/admin/">Administration ↗</a>
+        <a href="{{ accessAdmin }}">Administration ↗</a>
       </footer>{% endblock %}
     </div>
     <script src="{{ asset('js/bundle.js') }}"></script>

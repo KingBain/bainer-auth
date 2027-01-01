@@ -1,5 +1,4 @@
 {% set fr = currentLanguage == 'fr' %}
-{% set velo = accessBrand == 'velo514' %}
 {% set brand = skin.name %}
 <!doctype html>
 <html lang="{{ currentLanguage }}">
@@ -8,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>{{ pagetitle }} · {{ brand }}</title>
-  <link rel="stylesheet" href="/assets/access-v1.css">
-  {% if velo %}<link rel="stylesheet" href="/assets/velo514.css">{% endif %}
+  <link rel="stylesheet" href="{{ accessAssets }}access-v1.css">
+  {% if accessStyle %}<link rel="stylesheet" href="{{ accessStyle }}">{% endif %}
   {% if skin.favicon %}<link rel="icon" href="{{ skin.favicon }}">{% endif %}
   {% if skin.css %}<link rel="stylesheet" href="{{ skin.css }}">{% endif %}
 </head>

@@ -1,0 +1,61 @@
+name: Standalone SSP modules
+on:
+  pull_request:
+    paths:
+      - 'modules/**'
+      - '.github/workflows/module-zips.yml'
+      - 'composer.*'
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, curl, gd, gmp, intl, mbstring, pdo_mysql, soap, sodium, xml, zip
+          tools: composer:v2
+          coverage: none
+      - name: Prepare unpatched SSP with locked dependencies
+        run: |
+          cp composer.json composer.lock ssP/
+          composer install -d ssP --no-dev --prefer-dist --no-interaction --no-progress
+      - name: Check each extracted package independently
+        run: |
+          mkdir dist
+          for module in accessui sociallogin; do
+            composer validate --strict --no-check-lock "modules/$module/composer.json"
+            (cd modules && zip -qr "../dist/$module.zip" "$module" -x '*/vendor/*' '*/.git/*')
+            unzip -q "dist/$module.zip" -d ssP/modules
+            find "ssP/modules/$module" -name '*.php' -print0 | xargs -0 -n1 php -l
+            php "ssP/modules/$module/tests/run.php"
+            mv "ssP/modules/$module" "$RUNNER_TEMP/$module"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: module-zips
+          path: dist/*.zip
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'release'
+    needs: package
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: module-zips
+      - name: Attach both archives to the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" accessui.zip sociallogin.zip --repo "$GITHUB_REPOSITORY" --clobber
