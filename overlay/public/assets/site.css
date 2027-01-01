@@ -42,3 +42,29 @@ body.gateway {
 .gateway #content :is(input,select,textarea,.pure-button,button) { border-radius:.55rem; box-shadow:none }
 .gateway #content :is(.pure-button-primary,input[type=submit]) { background:var(--accent); color:var(--card) }
 .gateway :focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+
+/* OIDC ships a white content panel and fixed dark menu text. */
+.gateway #content .oidc-container { gap:1rem; align-items:flex-start }
+.gateway #content .oidc-container > .content {
+  min-width:0; overflow-x:auto; padding:1rem;
+  color:var(--ink); background:var(--card);
+}
+.gateway #content .oidc-container .menu { flex:0 0 14rem }
+.gateway #content .oidc-container .menu a {
+  color:var(--ink); background:var(--card); border-radius:.6rem;
+  padding:.65rem .85rem;
+}
+.gateway #content .oidc-container .menu a:is(.active,:hover,:focus-visible) {
+  color:var(--ink); background:var(--hover);
+  box-shadow:inset 3px 0 var(--accent);
+}
+.gateway #content .oidc-container .menu a.active { font-weight:700 }
+.gateway #content .oidc-container .message-box {
+  color:var(--ink); background:var(--hover); border-inline-start:4px solid var(--accent);
+  border-radius:.4rem; box-shadow:none; padding:1rem; line-height:1.6;
+}
+.gateway #content .oidc-container ::selection { color:HighlightText; background:Highlight }
+@media (max-width:760px) {
+  .gateway #content .oidc-container { display:block }
+  .gateway #content .oidc-container > .content { padding:.75rem 0 }
+}
