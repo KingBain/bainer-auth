@@ -32,9 +32,40 @@ jobs:
           test "$status" -le 3
           jq -e '(.files | length) > 0 and (.totals.errors | type == "number")' "$RUNNER_TEMP/phpcs.json"
           jq -r '.totals | "PHPCS reported \(.errors) errors and \(.warnings) warnings."' "$RUNNER_TEMP/phpcs.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Convert PHP_CodeSniffer findings to SARIF
+        run: python3 .github/scripts/phpcs_sarif.py >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: phpcs
-          path: ${{ runner.temp }}/phpcs.json
+          path: |
+            ${{ runner.temp }}/phpcs.json
+            ${{ runner.temp }}/phpcs.sarif
           retention-days: 14
           if-no-files-found: error
+
+  publish:
+    needs: phpcs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: phpcs
+          path: ${{ runner.temp }}/reports
+
+      - name: Publish PHP_CodeSniffer to GitHub code scanning
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          sarif_file: ${{ runner.temp }}/reports/phpcs.sarif
+          category: phpcs
+          wait-for-processing: true
