@@ -38,22 +38,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = $e->getMessage();
     }
 }
-$site = $catalog['themes'][$catalog['default']];
 $t = $catalog['themes'][$key];
 function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
+
+// Capture only the server-rendered form. Dynamic field values are escaped by h().
+ob_start();
 ?>
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Branding &amp; Themes</title>
-<link rel="stylesheet" href="/assets/access-v1.css">
-<link rel="stylesheet" href="/assets/portal.css">
-<?php if ($catalog['default']==='velo514'): ?><link rel="stylesheet" href="/assets/velo514.css"><?php endif ?>
-<?php if ($site['css']): ?><link rel="stylesheet" href="<?=h($site['css'])?>"><?php endif ?>
-<?php if ($site['favicon']): ?><link rel="icon" href="<?=h($site['favicon'])?>"><?php endif ?>
-<script defer src="/assets/editor.js"></script>
-<body class="editor <?=h($site['mode'])?>"><main>
-<strong><?php if ($site['logo']): ?><img width="42" height="36" alt="" src="<?=h($site['logo'])?>"><?php endif ?><?=h($site['name'])?></strong>
-<header><a href="/admin/">← Administration</a><a href="/" target="_blank" rel="noopener">View welcome page ↗</a></header>
+<header><a href="/" target="_blank" rel="noopener">View welcome page ↗</a></header>
 <h1>Branding &amp; Themes</h1>
 <nav><?php foreach ($catalog['themes'] as $id=>$item): ?>
 <a href="?theme=<?=rawurlencode($id)?>" aria-current="<?=$key === $id ? 'page':'false'?>"><?=h($id)?><?=$catalog['default']===$id?' · Default':''?></a>
@@ -95,4 +86,10 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUB
 <aside><header>Live preview<select aria-label="Preview language" id="language"><option>fr</option><option>en</option></select></header>
 <div class="preview" data-theme="<?=h($key)?>"><article><header><strong><img width="40" height="28" alt=""><span></span></strong></header>
 <h1></h1><p></p><div class="providers"><button disabled></button><button disabled></button></div></article></div></aside>
-</div></main></body></html>
+</div>
+<?php
+$template = new SimpleSAML\XHTML\Template(SimpleSAML\Configuration::getInstance(), 'branding.twig');
+$template->data['editorForm'] = new Twig\Markup(ob_get_clean(), 'UTF-8');
+$menu = new SimpleSAML\Module\admin\Controller\Menu();
+$menu->addOption('logout', $auth->getAdminLogoutURL(), SimpleSAML\Locale\Translate::noop('Log out'));
+echo $menu->insert($template)->getContents();

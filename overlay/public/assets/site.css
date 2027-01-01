@@ -59,11 +59,18 @@ body.gateway {
   box-shadow:inset 3px 0 var(--accent);
 }
 .gateway #content .oidc-container .menu a.active { font-weight:700 }
-.gateway #content .oidc-container .message-box {
+/* SSP renders notices directly under Configuration as well as inside modules. */
+.gateway #content .message-box {
   color:var(--ink); background:var(--hover); border-inline-start:4px solid var(--accent);
   border-radius:.4rem; box-shadow:none; padding:1rem; line-height:1.6;
 }
-.gateway #content .oidc-container ::selection { color:HighlightText; background:Highlight }
+.gateway #content .message-box :is(kbd,code,pre) {
+  color:var(--ink); background:var(--card); overflow-wrap:anywhere;
+}
+.gateway #content .message-box.warning { border-inline-start-color:#c48a18 }
+.gateway #content .message-box.error { border-inline-start-color:#dc5252 }
+.gateway #content .message-box.success { border-inline-start-color:#29966b }
+.gateway #content ::selection { color:HighlightText; background:Highlight }
 @media (max-width:760px) {
   .gateway #content .oidc-container { display:block }
   .gateway #content .oidc-container > .content { padding:.75rem 0 }

@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="assets/base/css/stylesheet.css">
+<link rel="stylesheet" href="assets/palette.css">
+<link rel="stylesheet" href="assets/site.css">
+<body class="gateway">
+<div id="content">
+  <div class="message-box">You are running version <kbd>2.5.6</kbd>.</div>
+  <div class="message-box warning">Configuration warning</div>
+  <div class="oidc-container"><div class="content"><div class="message-box">Migration notice</div></div></div>
+</div>
+<script>
+function luminance(rgb) {
+  if (!rgb.startsWith('rgb(')) throw Error('Expected opaque colour: ' + rgb);
+  return rgb.match(/[0-9]+/g).map(n => n / 255).reduce((sum, v, i) =>
+    sum + [.2126, .7152, .0722][i] * (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), .05);
+}
+for (const mode of ['dark','light']) {
+  document.body.className = 'gateway ' + mode;
+  for (const node of document.querySelectorAll('.message-box,kbd')) {
+    const style = getComputedStyle(node);
+    const ratio = luminance(style.color) / luminance(style.backgroundColor);
+    if (Math.max(ratio, 1 / ratio) < 4.5 || (mode === 'dark') !== (ratio > 1)) {
+      throw Error(mode + ': unreadable ' + node.textContent);
+    }
+  }
+}
+document.body.dataset.result = 'pass';
+</script>

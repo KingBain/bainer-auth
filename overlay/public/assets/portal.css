@@ -5,7 +5,15 @@
 .hero svg { color:var(--accent); background:radial-gradient(circle,#23bea628,transparent 70%); }
 .hero h1 { font-size:clamp(2rem,6vw,3.1rem); margin:1rem 0 }
 footer { border-top:1px solid var(--line); padding-top:1.25rem; display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between; color:var(--muted); font-size:.9rem }
-.editor main { width:min(100%,68rem) }
+.editor, .editor * { box-sizing:border-box }
+.editor { margin-top:1rem }
+.editor header, .editor strong { display:flex; align-items:center; justify-content:space-between; gap:.65rem; flex-wrap:wrap }
+.editor strong { color:var(--accent); justify-content:flex-start }
+.editor strong img { object-fit:contain }
+.editor .providers { display:grid; gap:.8rem; margin-top:1.8rem }
+.editor .providers button { padding:.85rem; text-align:left; border:1px solid var(--line); background:transparent; color:inherit; opacity:1 }
+.editor .save { cursor:pointer; border:0; font:inherit }
+.gateway #content .editor nav a[aria-current=page] { color:var(--card) }
 .editor nav { display:flex; gap:.5rem; flex-wrap:wrap; margin:1.5rem 0 }
 .editor nav a { border-radius:2rem; padding:.5rem 1rem; text-decoration:none; border:1px solid var(--line) }
 .editor [aria-current=page], .save { background:var(--accent); color:var(--card) }
