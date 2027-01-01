@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{ currentLanguage }}" dir="{{ isRTL ? 'rtl' : 'ltr' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <title>{{ pagetitle }} · {{ skin.name }}</title>
+    <link rel="stylesheet" href="{{ asset("css/stylesheet.css") }}">
+
+    <meta name="robots" content="noindex, nofollow">
+    {{ include('_head.twig', {includedFrom: 'base'}, ignore_missing = true) }}
+    {% block preload %}{% endblock %}
+    <link rel="stylesheet" href="/assets/palette.css">
+    {% if accessBrand == 'velo514' %}<link rel="stylesheet" href="/assets/velo514.css">{% endif %}
+    <link rel="stylesheet" href="/assets/site.css">
+    {% if skin.css %}<link rel="stylesheet" href="{{ skin.css }}">{% endif %}
+    {% if skin.favicon %}<link rel="icon" href="{{ skin.favicon }}">{% endif %}
+  </head>
+  <body class="gateway {{ skin.mode }}{% if accessBrand == 'velo514' %} skyline{% endif %}" id="{{ templateId }}">
+    <div id="layout" class="gateway-panel">
+    {% block header %}{% include "_header.twig" %}{% endblock %}
+      <main>
+      <div id="content">
+        <div class="wrap">
+          {% block contentwrapper %}{% block content %}{% endblock %}{% endblock contentwrapper %}
+        </div>
+      </div>{# content #}
+
+      </main>
+      {% block footer %}<footer class="gateway-footer">
+        <span>{{ currentLanguage == 'fr' ? 'Service de connexion' : 'Sign-in service' }}</span>
+        <a href="/admin/">Administration ↗</a>
+      </footer>{% endblock %}
+    </div>
+    <script src="{{ asset('js/bundle.js') }}"></script>
+    {% block postload %}{% endblock %}
+  </body>
+</html>

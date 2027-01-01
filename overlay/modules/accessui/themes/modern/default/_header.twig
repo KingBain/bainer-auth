@@ -1,0 +1,24 @@
+<header class="gateway-header">
+  <a class="gateway-brand" href="/?language={{ currentLanguage }}">
+    {% if skin.logo %}
+      <img src="{{ skin.logo }}" width="42" height="36" alt="">
+    {% else %}
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 3 34 8v10q0 12-14 19Q6 30 6 18V8zM13 19l5 5 9-10"/>
+      </svg>
+    {% endif %}
+    {{ skin.name }}
+  </a>
+  {% if not hideLanguageBar %}
+    <form method="get">
+      {% for name, value in queryParams %}
+        {% if name != 'language' %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endif %}
+      {% endfor %}
+      {% if currentLanguage == 'fr' %}
+        <button name="language" value="en" lang="en">English</button>
+      {% else %}
+        <button name="language" value="fr" lang="fr">Français</button>
+      {% endif %}
+    </form>
+  {% endif %}
+</header>

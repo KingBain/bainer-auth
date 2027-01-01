@@ -38,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = $e->getMessage();
     }
 }
+$site = $catalog['themes'][$catalog['default']];
 $t = $catalog['themes'][$key];
 function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 ?>
@@ -46,8 +47,12 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUB
 <title>Branding &amp; Themes</title>
 <link rel="stylesheet" href="/assets/access-v1.css">
 <link rel="stylesheet" href="/assets/portal.css">
+<?php if ($catalog['default']==='velo514'): ?><link rel="stylesheet" href="/assets/velo514.css"><?php endif ?>
+<?php if ($site['css']): ?><link rel="stylesheet" href="<?=h($site['css'])?>"><?php endif ?>
+<?php if ($site['favicon']): ?><link rel="icon" href="<?=h($site['favicon'])?>"><?php endif ?>
 <script defer src="/assets/editor.js"></script>
-<body class="editor"><main>
+<body class="editor <?=h($site['mode'])?>"><main>
+<strong><?php if ($site['logo']): ?><img width="42" height="36" alt="" src="<?=h($site['logo'])?>"><?php endif ?><?=h($site['name'])?></strong>
 <header><a href="/admin/">← Administration</a><a href="/" target="_blank" rel="noopener">View welcome page ↗</a></header>
 <h1>Branding &amp; Themes</h1>
 <nav><?php foreach ($catalog['themes'] as $id=>$item): ?>

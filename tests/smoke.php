@@ -81,4 +81,18 @@ try {
 } catch (InvalidArgumentException) {
     // Expected.
 }
+// Render the shared layout using the saved default, without a rider state.
+$context = [
+    'currentLanguage'=>'fr', 'isRTL'=>false, 'pagetitle'=>'Administration',
+    'templateId'=>'admin-test', 'hideLanguageBar'=>false, 'queryParams'=>[],
+];
+(new Branding())->display($context);
+$layout = new SimpleSAML\XHTML\Template(SimpleSAML\Configuration::getInstance(), 'base.twig');
+$html = $layout->getTwig()->render('base.twig', $context);
+foreach (['gateway-panel', '/assets/site.css', 'gateway-brand', $saved['themes']['club']['css']] as $marker) {
+    if (!str_contains($html, $marker)) throw new RuntimeException("Missing shared theme marker: $marker");
+}
+foreach (['admin:config.twig', 'oidc:base.twig', 'error.twig'] as $view) {
+    (new SimpleSAML\XHTML\Template(SimpleSAML\Configuration::getInstance(), $view))->compile();
+}
 echo "Offline smoke checks passed.\n";

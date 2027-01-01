@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light dark;
+  --bg: #edf3fa;
+  --card: #fff;
+  --ink: #12243b;
+  --muted: #50637a;
+  --line: #c5d1df;
+  --accent: #00675e;
+  --hover: #effaf7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #081321;
+    --card: #142338;
+    --ink: #f2f7ff;
+    --muted: #bdcce0;
+    --line: #50657d;
+    --accent: #67e4cc;
+    --hover: #193649;
+  }
+}
+.light {
+  color-scheme: light;
+  --bg:#edf3fa; --card:#fff; --ink:#12243b; --muted:#50637a;
+  --line:#c5d1df; --accent:#00675e; --hover:#effaf7;
+}
+.dark {
+  color-scheme: dark;
+  --bg:#081321; --card:#142338; --ink:#f2f7ff; --muted:#bdcce0;
+  --line:#50657d; --accent:#67e4cc; --hover:#193649;
+}
