@@ -3,6 +3,10 @@
 declare(strict_types=1);
 
 require __DIR__ . '/private.php';
+if (!isset($private, $settings, $enabled) || !is_string($private) || !is_array($settings) || !is_array($enabled)) {
+    throw new RuntimeException('Private gateway configuration is incomplete.');
+}
+
 if (!is_file($private . '/ready')) {
     require __DIR__ . '/initialize.php';
 }
@@ -12,6 +16,10 @@ foreach (['admin.hash', 'salt', 'oidc_module.key', 'oidc_module.crt'] as $file) 
     }
 }
 require __DIR__ . '/config.php.dist';
+if (!isset($config) || !is_array($config)) {
+    throw new RuntimeException('SimpleSAMLphp defaults were not loaded.');
+}
+
 $config = array_replace($config, [
     'baseurlpath' => 'https://auth.bainer.ca/',
     'technicalcontact_email' => $settings['email'],
