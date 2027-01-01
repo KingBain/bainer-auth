@@ -79,10 +79,12 @@ jobs:
       - name: Serve the fixture over isolated HTTPS
         run: |
           sudo add-apt-repository -y ppa:ondrej/php
-          sudo apt-get install -y acl apache2 libapache2-mod-php8.4 php8.4-{sqlite3,xml,mbstring,intl,curl,gd,bcmath,gmp,zip,soap}
+          sudo apt-get update -q
+          sudo apt-get install -y acl apache2 apache2-bin apache2-data apache2-utils libapache2-mod-php8.4 php8.4-{sqlite3,xml,mbstring,intl,curl,gd,bcmath,gmp,zip,soap}
+          dpkg-query -W apache2 apache2-bin
           sudo systemctl stop apache2
           sudo a2dismod -f mpm_event
-          sudo a2enmod mpm_prefork php8.4 rewrite ssl
+          sudo a2enmod mpm_prefork php8.4 rewrite ssl headers
           sudo a2dissite 000-default
           site="$RUNNER_TEMP/site"
           sed -i 's/auth\.bainer\.ca/127.0.0.1/g' "$site"/app/config/{config,module_oidc}.php "$site/.htaccess"
@@ -91,6 +93,7 @@ jobs:
           sudo openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 \
             -addext subjectAltName=IP:127.0.0.1 -keyout /etc/ssl/private/fixture.key -out /etc/ssl/fixture.crt
           sudo tee /etc/apache2/sites-enabled/fixture.conf >/dev/null <<EOF
+          ServerTokens Prod
           ServerName 127.0.0.1
           <VirtualHost *:443>
               DocumentRoot "$site"
@@ -111,6 +114,33 @@ jobs:
           sudo nsenter -t "$pid" -n bash -c '. /etc/apache2/envvars && exec /usr/sbin/apache2 -k start'
           docker exec zap curl -kfSs --retry 3 --retry-connrefused https://127.0.0.1/ > "$RUNNER_TEMP/home"
           grep -q '<html lang="fr">' "$RUNNER_TEMP/home"
+
+      - name: Verify error headers, branding and session-bound login state
+        run: |
+          docker exec -i zap bash -eu <<'CHECK'
+          root=https://127.0.0.1
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          cd "$tmp"
+          curl -kfSs "$root/" > home
+          grep -q 'href="/accessui/media/' home
+          for path in robots.txt sitemap.xml; do
+            test "$(curl -ksS -D headers -o /dev/null -w '%{http_code}' "$root/$path")" = 403
+            grep -qi '^Content-Security-Policy:.*default-src' headers
+            grep -qi '^Strict-Transport-Security:' headers
+          done
+          login=$(curl -kfSsL -c cookies -D headers -o form -w '%{url_effective}' "$root/admin/")
+          [[ "$login" == "$root/core/loginuserpass?AuthState="* ]]
+          grep -qi "^Content-Security-Policy:.*form-action 'self'" headers
+          grep -q 'name="password"' form
+          # Without the initiating session SSP must reject or restart the flow.
+          status=$(curl -ksS -o result -w '%{http_code}' -d '' "$login")
+          case "$status" in
+            302|303|400|403) ;;
+            500) grep -Eqi 'NOSTATE|NoState|state information|état perdu' result ;;
+            *) echo "Unexpected sessionless login status $status"; exit 1 ;;
+          esac
+          CHECK
 
       - name: Collect passive alerts
         run: |

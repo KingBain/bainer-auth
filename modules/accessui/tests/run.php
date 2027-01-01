@@ -38,10 +38,15 @@ try {
     }
     $editor = new Editor();
     $url = $saved['themes']['portal']['css'];
-    if (!str_starts_with($url, 'https://example.org/sso/module.php/accessui/media/')
+    if (!str_starts_with($url, '/sso/module.php/accessui/media/')
         || $editor->media(basename($url))->getStatusCode() !== 200
         || $editor->media('themes.json')->getStatusCode() !== 404) {
         throw new RuntimeException('Incorrect media handling');
+    }
+    $saved['themes']['portal']['css'] = 'https://old.example/accessui/media/' . basename($url);
+    file_put_contents($dir . '/themes.json', json_encode($saved, JSON_THROW_ON_ERROR));
+    if (Themes::load()['themes']['portal']['css'] !== $url) {
+        throw new RuntimeException('Stored media URL retained a previous host');
     }
     $input['accent'] = 'invalid';
     try {

@@ -52,3 +52,9 @@ $config = array_replace($config, [
     'module.enable' => array_fill_keys(['admin','core','saml','oidc','authoauth2','multiauth','sociallogin','accessui'], true),
 ]);
 $config['module.enable']['cron'] = PHP_SAPI === 'cli';
+
+// Restrict local password submissions without limiting federation POST destinations.
+if (rtrim($_SERVER['PATH_INFO'] ?? '', '/') === '/core/loginuserpass') {
+    $config['headers.security'] ??= \SimpleSAML\Configuration::DEFAULT_SECURITY_HEADERS;
+    $config['headers.security']['Content-Security-Policy'] .= "; form-action 'self'";
+}

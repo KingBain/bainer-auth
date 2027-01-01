@@ -19,7 +19,17 @@ final class Themes
     {
         $file = self::directory() . '/themes.json';
         if (is_file($file)) {
-            return json_decode(file_get_contents($file), true, 32, JSON_THROW_ON_ERROR);
+            $catalog = json_decode(file_get_contents($file), true, 32, JSON_THROW_ON_ERROR);
+            // Rebase generated media saved before a domain or mount-point change.
+            foreach ($catalog['themes'] as $id => $theme) {
+                foreach (['css', 'logo', 'favicon', 'background'] as $field) {
+                    $path = parse_url($theme[$field] ?? '', PHP_URL_PATH);
+                    if (is_string($path) && preg_match('~/accessui/media/([a-f0-9]{64}\.(?:css|png))$~D', $path, $match)) {
+                        $catalog['themes'][$id][$field] = self::mediaPath($match[1]);
+                    }
+                }
+            }
+            return $catalog;
         }
         $base = [
             'name'=>'Sign in', 'mode'=>'auto', 'accent'=>'', 'colour'=>'',
@@ -50,7 +60,13 @@ final class Themes
     {
         $file = hash('sha256', $bytes) . '.' . $ext;
         self::write($file, $bytes);
-        return \SimpleSAML\Module::getModuleURL('accessui/media/' . $file);
+        return self::mediaPath($file);
+    }
+
+    private static function mediaPath(string $file): string
+    {
+        $url = \SimpleSAML\Module::getModuleURL('accessui/media/' . $file);
+        return '/' . ltrim(parse_url($url, PHP_URL_PATH), '/');
     }
 
     private static function image(UploadedFile $file): string
