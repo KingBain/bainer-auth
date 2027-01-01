@@ -1,0 +1,96 @@
+name: PHPStan
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 7 * * 1' # Monday, UTC
+
+permissions:
+  contents: read
+
+jobs:
+  phpstan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, curl, dom, gd, gmp, intl, mbstring, pdo_mysql, simplexml, xml
+          tools: composer:v2, phpstan:2
+          coverage: none
+
+      - name: Resolve gateway dependencies in a temporary SSP copy
+        run: |
+          app="$RUNNER_TEMP/app"
+          cp -a ssP "$app"
+          cp composer.json composer.lock "$app/"
+          composer install --working-dir="$app" --no-dev --no-autoloader --no-scripts --no-interaction --prefer-dist --no-progress
+          cp -a modules/. "$app/modules/"
+          cp -a overlay/. "$app/"
+          cp -a patches webroot "$app/"
+          cp settings.example.php "$app/"
+
+      - name: Analyse upstream and gateway PHP at level 5
+        run: |
+          cd "$RUNNER_TEMP/app"
+          # Resolve dependencies statically without booting the SSP module loader.
+          printf 'parameters:\n    level: 5\n    scanDirectories:\n        - app/vendor\n    parallel:\n        maximumNumberOfProcesses: 1\n' > "$RUNNER_TEMP/scan.neon"
+          status=0
+          phpstan analyse -c "$RUNNER_TEMP/scan.neon" --no-progress --memory-limit=1G \
+            --error-format=json src modules config patches webroot public ./*.php \
+            > "$RUNNER_TEMP/phpstan.json" || status=$?
+          cd "$RUNNER_TEMP"
+          # Only normal file diagnostics are advisory. Surface configuration and internal failures.
+          jq -r '.errors[]?' phpstan.json
+          jq -e '.totals.errors == 0 and (.totals.file_errors | type == "number")' phpstan.json
+          if [ "$status" -ne 0 ]; then
+            test "$status" -eq 1
+            jq -e '.totals.file_errors > 0 and all(.files[].messages[]; .identifier != "phpstan.internal")' phpstan.json
+          fi
+          jq -r '"PHPStan reported \(.totals.file_errors) file diagnostics."' phpstan.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Map PHPStan findings to tracked files
+        run: python3 .github/scripts/phpstan_sarif.py >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: phpstan
+          path: |
+            ${{ runner.temp }}/phpstan.json
+            ${{ runner.temp }}/phpstan.sarif
+          retention-days: 14
+          if-no-files-found: error
+
+  publish:
+    needs: phpstan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: phpstan
+          path: ${{ runner.temp }}/reports
+
+      - name: Publish PHPStan to GitHub code scanning
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          sarif_file: ${{ runner.temp }}/reports/phpstan.sarif
+          category: phpstan
+          wait-for-processing: true
