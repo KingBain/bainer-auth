@@ -1,0 +1,46 @@
+name: Trivy
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * 1' # Monday, UTC
+
+permissions:
+  contents: read
+
+jobs:
+  trivy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Scan dependencies and secrets and inventory both Composer projects
+        run: |
+          mkdir -p "$RUNNER_TEMP/reports"
+          trivy() {
+            docker run --rm -v "$PWD:/src:ro" -w /src \
+              -v "$RUNNER_TEMP/reports:/reports" aquasec/trivy:0.77.0 "$@"
+          }
+          trivy fs --scanners vuln,secret --include-dev-deps --list-all-pkgs \
+            --format json --output /reports/raw.json .
+          trivy convert --format cyclonedx --output /reports/sbom.cdx.json /reports/raw.json
+          cd "$RUNNER_TEMP/reports"
+          # Keep matched secret text out of logs and artifacts.
+          jq '[.Results[]? | {Target, Vulnerabilities,
+            Secrets: [.Secrets[]? | {RuleID, Severity, StartLine, EndLine}]}]' raw.json > findings.json
+          jq -r '"Trivy found \([.[].Vulnerabilities[]?] | length) dependency findings and \([.[].Secrets[]?] | length) potential secrets. See the report for locations."' findings.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: trivy
+          path: |
+            ${{ runner.temp }}/reports/findings.json
+            ${{ runner.temp }}/reports/sbom.cdx.json
+          retention-days: 14
+          if-no-files-found: error
