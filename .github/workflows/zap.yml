@@ -107,8 +107,9 @@ jobs:
           # Only loopback exists in this network namespace. Apache and ZAP share it.
           docker run -d --name zap --network none ghcr.io/zaproxy/zaproxy:stable sleep infinity
           pid=$(docker inspect -f '{{.State.Pid}}' zap)
-          sudo nsenter -t "$pid" -n apache2ctl start
-          docker exec zap curl -kfSs --retry 5 --retry-connrefused https://127.0.0.1/ > "$RUNNER_TEMP/home"
+          # apache2ctl delegates to host systemd, outside the private network.
+          sudo nsenter -t "$pid" -n bash -c '. /etc/apache2/envvars && exec /usr/sbin/apache2 -k start'
+          docker exec zap curl -kfSs --retry 3 --retry-connrefused https://127.0.0.1/ > "$RUNNER_TEMP/home"
           grep -q '<html lang="fr">' "$RUNNER_TEMP/home"
 
       - name: Collect passive alerts
@@ -157,5 +158,5 @@ jobs:
       - name: Stop local fixture
         if: always()
         run: |
-          sudo apache2ctl stop || true
+          sudo bash -c '. /etc/apache2/envvars && /usr/sbin/apache2 -k stop' || true
           docker rm -f zap || true
