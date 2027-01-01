@@ -57,9 +57,40 @@ jobs:
             jq -e '.totals.file_errors > 0 and all(.files[].messages[]; .identifier != "phpstan.internal")' phpstan.json
           fi
           jq -r '"PHPStan reported \(.totals.file_errors) file diagnostics."' phpstan.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Map PHPStan findings to tracked files
+        run: python3 .github/scripts/phpstan_sarif.py >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: phpstan
-          path: ${{ runner.temp }}/phpstan.json
+          path: |
+            ${{ runner.temp }}/phpstan.json
+            ${{ runner.temp }}/phpstan.sarif
           retention-days: 14
           if-no-files-found: error
+
+  publish:
+    needs: phpstan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: phpstan
+          path: ${{ runner.temp }}/reports
+
+      - name: Publish PHPStan to GitHub code scanning
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          sarif_file: ${{ runner.temp }}/reports/phpstan.sarif
+          category: phpstan
+          wait-for-processing: true
