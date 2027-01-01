@@ -1493,16 +1493,16 @@
         },
         {
             "name": "simplesamlphp/saml2-legacy",
-            "version": "v4.21.4",
+            "version": "v4.21.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/simplesamlphp/saml2-legacy.git",
-                "reference": "2901a99ce01b1e5db71c9ffe7d3a2499f856005f"
+                "reference": "98ab2a567ff05b24f946a7a69cee0ce4f88ea345"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/simplesamlphp/saml2-legacy/zipball/2901a99ce01b1e5db71c9ffe7d3a2499f856005f",
-                "reference": "2901a99ce01b1e5db71c9ffe7d3a2499f856005f",
+                "url": "https://api.github.com/repos/simplesamlphp/saml2-legacy/zipball/98ab2a567ff05b24f946a7a69cee0ce4f88ea345",
+                "reference": "98ab2a567ff05b24f946a7a69cee0ce4f88ea345",
                 "shasum": ""
             },
             "require": {
@@ -1542,9 +1542,10 @@
             ],
             "description": "SAML2 PHP library from SimpleSAMLphp",
             "support": {
-                "source": "https://github.com/simplesamlphp/saml2-legacy/tree/v4.21.4"
+                "source": "https://github.com/simplesamlphp/saml2-legacy/tree/v4.21.9"
             },
-            "time": "2026-12-11T23:41:44+00:00"
+            "time": "2026-12-30T19:56:24+00:00",
+            "published-time": "2026-12-30T20:32:37+00:00"
         },
         {
             "name": "simplesamlphp/simplesamlphp-assets-base",
@@ -3605,7 +3606,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-10T16:19:22+00:00"
+            "time": "2026-04-10T16:19:22+00:00",
+            "published-time": "2026-04-26T14:44:50+00:00"
         },
         {
             "name": "symfony/polyfill-intl-grapheme",
@@ -5283,7 +5285,8 @@
                 "issues": "https://github.com/webmozarts/assert/issues",
                 "source": "https://github.com/webmozarts/assert/tree/2.6.0"
             },
-            "time": "2026-12-09T11:00:09+00:00"
+            "time": "2026-12-09T11:00:09+00:00",
+            "published-time": "2026-12-09T11:00:28+00:00"
         }
     ],
     "packages-dev": [
