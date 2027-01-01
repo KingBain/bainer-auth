@@ -65,3 +65,17 @@ button {
 button svg { width: 1.35rem; flex: none; }
 button:hover { background: var(--hover); border-color: var(--accent); }
 button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.light {
+  color-scheme: light;
+  --bg:#edf3fa; --card:#fff; --ink:#12243b; --muted:#50637a;
+  --line:#c5d1df; --accent:#00675e; --hover:#effaf7;
+}
+.dark {
+  color-scheme: dark;
+  --bg:#081321; --card:#142338; --ink:#f2f7ff; --muted:#bdcce0;
+  --line:#50657d; --accent:#67e4cc; --hover:#193649;
+}
+strong { gap:.65rem }
+strong img { object-fit:contain }
+main { overflow-wrap:anywhere }
+a { color:var(--accent); text-underline-offset:.2em }

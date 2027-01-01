@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 // Used by build.sh only, in its private temporary staging directory.
 $app = realpath($argv[1]);
-$dir = dirname($app) . '/bainer-private';
+$dir = dirname($app) . '/private';
 if (!is_file($dir . "/blocked.txt") || file_exists($dir . "/settings.php") || file_exists($dir . "/ready")) throw new RuntimeException('Use a fresh build tree.');
 $settings = require $dir . '/settings.example.php';
 $settings['email'] = 'offline@example.org';
@@ -23,7 +23,7 @@ foreach (['google', 'microsoft'] as $id) {
     $source = Source::getById($id);
     $url = $source->getProvider($source->getConfig())->getAuthorizationUrl();
     parse_str(parse_url($url, PHP_URL_QUERY), $query);
-    if ($query['redirect_uri'] !== 'https://auth.bainer.ca/module.php/authoauth2/linkback'
+    if ($query['redirect_uri'] !== 'https://auth.bainer.ca/authoauth2/linkback'
         || $query['code_challenge_method'] !== 'S256') throw new RuntimeException('Bad authorization request.');
     $map = new ReflectionMethod($source, 'convertResourceOwnerAttributes');
     if ($map->invoke($source, ['sub'=>'123','email'=>'test@example.org'], '') !== ['uid'=>["$id:123"]]) {
@@ -58,5 +58,27 @@ foreach (['fr', 'en'] as $language) {
     foreach (['accessui.switch_language', 'Welcome to Vélo 514', 'Continue with %provider%'] as $key) {
         if (!$catalogue->find(null, $key)?->getTranslation()) throw new RuntimeException("Missing $language $key");
     }
+}
+
+use SimpleSAML\Module\accessui\Themes;
+
+$db = SimpleSAML\Database::getInstance();
+$db->read('SELECT id, name FROM ' . $db->applyPrefix('oidc_client'));
+$catalog = Themes::load();
+$input = $catalog['themes']['default'] + ['copy'=>'club', 'makeDefault'=>'on', 'assign'=>['registered'=>'club']];
+$input['useaccent'] = 'on';
+$input['accent'] = '#226644';
+Themes::save($catalog, 'default', $input, []);
+$saved = Themes::load();
+if ($saved['default'] !== 'club' || Branding::resolve($state, $saved['clients'], $saved['themes']) !== 'club'
+    || !is_file("$dir/branding/" . basename($saved['themes']['club']['css']))) {
+    throw new RuntimeException('Theme persistence failed.');
+}
+$input['accent'] = 'red; display:none';
+try {
+    Themes::save($catalog, 'default', $input, []);
+    throw new RuntimeException('Invalid colour accepted.');
+} catch (InvalidArgumentException) {
+    // Expected.
 }
 echo "Offline smoke checks passed.\n";

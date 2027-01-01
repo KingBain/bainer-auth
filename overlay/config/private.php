@@ -2,10 +2,10 @@
 declare(strict_types=1);
 
 // Never accept installation parameters from the browser.
-$private = dirname(__DIR__, 2) . '/bainer-private';
+$private = dirname(__DIR__, 2) . '/private';
 if (!is_file($private . '/settings.php')) {
     http_response_code(503);
-    exit('Bainer Auth needs private settings.');
+    exit('Authentication service needs private settings.');
 }
 $settings = require $private . '/settings.php';
 $enabled = [];

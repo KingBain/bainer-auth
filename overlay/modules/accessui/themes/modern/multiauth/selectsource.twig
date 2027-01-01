@@ -1,7 +1,7 @@
 {% extends "access.twig" %}
-{% set pagetitle = accessBrand == 'velo514' ? ('Welcome to Vélo 514'|trans) : ('Sign in'|trans) %}
+{% set pagetitle = currentLanguage == 'fr' ? skin.frTitle : skin.enTitle %}
 {% block panel %}
-  <p>{{ velo ? ('Sign in to save your rides and compete with other cyclists.'|trans) : ('Choose an account to continue.'|trans) }}</p>
+  <p>{{ fr ? skin.frText : skin.enText }}</p>
   <form method="get" class="providers">
     <input type="hidden" name="AuthState" value="{{ authstate }}">
     {% for key, source in sources %}
