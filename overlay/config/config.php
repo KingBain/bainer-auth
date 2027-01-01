@@ -1,10 +1,15 @@
 <?php
+
 declare(strict_types=1);
 
 require __DIR__ . '/private.php';
-if (!is_file($private . '/ready')) require __DIR__ . '/initialize.php';
+if (!is_file($private . '/ready')) {
+    require __DIR__ . '/initialize.php';
+}
 foreach (['admin.hash', 'salt', 'oidc_module.key', 'oidc_module.crt'] as $file) {
-    if (!is_readable("$private/$file") || !filesize("$private/$file")) throw new RuntimeException('Restore private credentials.');
+    if (!is_readable("$private/$file") || !filesize("$private/$file")) {
+        throw new RuntimeException('Restore private credentials.');
+    }
 }
 require __DIR__ . '/config.php.dist';
 $config = array_replace($config, [
@@ -26,7 +31,9 @@ $config = array_replace($config, [
     'session.phpsession.httponly' => true,
     'session.phpsession.cookiename' => 'BainerAuth',
     'session.phpsession.savepath' => dirname(__DIR__) . '/var/sessions',
-    'trusted.url.domains' => ['auth.bainer.ca', 'accounts.google.com', 'login.microsoftonline.com', 'appleid.apple.com'],
+    'trusted.url.domains' => [
+        'auth.bainer.ca', 'accounts.google.com', 'login.microsoftonline.com', 'appleid.apple.com',
+    ],
     'enable.saml20-idp' => false,
     'theme.controller' => \SimpleSAML\Module\accessui\Branding::class,
     'accessui.storage' => $private . '/branding',
@@ -37,10 +44,10 @@ $config = array_replace($config, [
     'accessui.themes' => [
         'default' => ['name' => 'auth.bainer.ca'],
         'velo514' => [
-            'name'=>'Vélo 514', 'logo'=>'/assets/velo514-mark.svg', 'favicon'=>'/assets/velo514-mark.svg',
-            'enTitle'=>'Welcome to Vélo 514', 'frTitle'=>'Bienvenue sur Vélo 514',
-            'enText'=>'Sign in to save your rides and compete with other cyclists.',
-            'frText'=>'Connectez-vous pour enregistrer vos sorties et affronter d’autres cyclistes.',
+            'name' => 'Vélo 514', 'logo' => '/assets/velo514-mark.svg', 'favicon' => '/assets/velo514-mark.svg',
+            'enTitle' => 'Welcome to Vélo 514', 'frTitle' => 'Bienvenue sur Vélo 514',
+            'enText' => 'Sign in to save your rides and compete with other cyclists.',
+            'frText' => 'Connectez-vous pour enregistrer vos sorties et affronter d’autres cyclistes.',
         ],
     ],
     'accessui.clients' => $settings['branding'] ?? [
@@ -49,7 +56,10 @@ $config = array_replace($config, [
     'theme.use' => 'accessui:modern',
     'language.available' => ['fr', 'en'],
     'language.default' => 'fr',
-    'module.enable' => array_fill_keys(['admin','core','saml','oidc','authoauth2','multiauth','sociallogin','accessui'], true),
+    'module.enable' => array_fill_keys(
+        ['admin', 'core', 'saml', 'oidc', 'authoauth2', 'multiauth', 'sociallogin', 'accessui'],
+        true,
+    ),
 ]);
 $config['module.enable']['cron'] = PHP_SAPI === 'cli';
 
