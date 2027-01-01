@@ -2,6 +2,13 @@ Options -Indexes -MultiViews
 DirectoryIndex index.php
 AcceptPathInfo On
 RewriteEngine On
+ServerSignature Off
+
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Content-Security-Policy "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'" "expr=%{REQUEST_STATUS} == 403"
+</IfModule>
 
 # Deny private trees even if their own access files are accidentally removed.
 RewriteRule ^(?:app|private)(?:/|$) - [F,NC]
