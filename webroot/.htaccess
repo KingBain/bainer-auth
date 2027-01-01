@@ -4,13 +4,15 @@ AcceptPathInfo On
 RewriteEngine On
 
 # Deny private trees even if their own access files are accidentally removed.
-RewriteRule ^(?:bainer-auth|bainer-private)(?:/|$) - [F,NC]
+RewriteRule ^(?:app|private)(?:/|$) - [F,NC]
 # Allow HTTP certificate validation for cPanel AutoSSL.
 RewriteRule ^\.well-known/(?:acme-challenge|pki-validation)/[A-Za-z0-9_.-]+$ - [L]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://auth.bainer.ca%{REQUEST_URI} [R=301,L]
-RewriteRule ^\.well-known/openid-configuration$ module.php/oidc/.well-known/openid-configuration [L]
-RewriteRule ^(?:|index\.php|module\.php(?:/.*)?)$ - [L]
-RewriteRule ^assets/base/(?:css|icons|js|webfonts)/[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\.(?:css|js|ico|png|woff2)$ - [L]
-# Block everything else, including forgotten archives, backups and dotfiles.
+RewriteRule ^\.well-known/openid-configuration$ index.php/oidc/.well-known/openid-configuration [END]
+RewriteRule ^(?:|index\.php)$ - [L]
+RewriteRule ^branding-assets/([a-f0-9]{64}\.(?:png|css))$ index.php/media/$1 [END]
+RewriteRule ^assets/ - [L]
+RewriteRule ^admin/branding/?$ index.php/branding [END]
+RewriteRule ^((?:admin|core|oidc|authoauth2|multiauth|saml|accessui)(?:/.*)?)$ index.php/$1 [END]
 RewriteRule ^ - [F]

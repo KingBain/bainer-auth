@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace SimpleSAML\Module\bainer\Auth\Source;
+namespace SimpleSAML\Module\sociallogin\Auth\Source;
 
 use SimpleSAML\Module\authoauth2\Auth\Source\OAuth2;
 

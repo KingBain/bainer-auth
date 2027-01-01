@@ -35,6 +35,6 @@ $config = array_replace($config, [
     'theme.use' => 'accessui:modern',
     'language.available' => ['fr', 'en'],
     'language.default' => 'fr',
-    'module.enable' => array_fill_keys(['admin','core','saml','oidc','authoauth2','multiauth','bainer','accessui'], true),
+    'module.enable' => array_fill_keys(['admin','core','saml','oidc','authoauth2','multiauth','sociallogin','accessui'], true),
 ]);
 $config['module.enable']['cron'] = PHP_SAPI === 'cli';

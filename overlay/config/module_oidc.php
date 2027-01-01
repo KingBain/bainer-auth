@@ -10,5 +10,5 @@ $config[O::OPTION_DISALLOW_IMPLICIT_FOR_CONFIDENTIAL_CLIENTS] = true;
 $config[O::OPTION_TOKEN_AUTHORIZATION_CODE_TTL] = 'PT2M';
 $config[O::OPTION_TOKEN_ACCESS_TOKEN_TTL] = 'PT15M';
 $config[O::OPTION_PROTOCOL_CACHE_ADAPTER] = Symfony\Component\Cache\Adapter\FilesystemAdapter::class;
-$config[O::OPTION_PROTOCOL_CACHE_ADAPTER_ARGUMENTS] = ['bainer', 0, dirname(__DIR__) . '/var/oidc'];
+$config[O::OPTION_PROTOCOL_CACHE_ADAPTER_ARGUMENTS] = ['protocol', 0, dirname(__DIR__) . '/var/oidc'];
 $config[O::OPTION_ADMIN_UI_PERMISSIONS] = [];

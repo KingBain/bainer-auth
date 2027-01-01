@@ -1,6 +1,6 @@
 {% set fr = currentLanguage == 'fr' %}
 {% set velo = accessBrand == 'velo514' %}
-{% set brand = velo ? 'Vélo 514' : 'auth.bainer.ca' %}
+{% set brand = skin.name %}
 <!doctype html>
 <html lang="{{ currentLanguage }}">
 <head>
@@ -10,12 +10,14 @@
   <title>{{ pagetitle }} · {{ brand }}</title>
   <link rel="stylesheet" href="/assets/access-v1.css">
   {% if velo %}<link rel="stylesheet" href="/assets/velo514.css">{% endif %}
+  {% if skin.favicon %}<link rel="icon" href="{{ skin.favicon }}">{% endif %}
+  {% if skin.css %}<link rel="stylesheet" href="{{ skin.css }}">{% endif %}
 </head>
-<body>
+<body class="{{ skin.mode }}">
   <main>
     <header>
-      <strong>{% if velo %}
-        <img src="/assets/velo514-mark.svg" width="40" height="28" alt="">
+      <strong>{% if skin.logo %}
+        <img src="{{ skin.logo }}" width="40" height="28" alt="">
       {% else %}<svg aria-hidden="true" viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
         <path d="M20 2 31 6v7q0 8-11 13Q9 21 9 13V6zM15 13l4 4 7-8"/>
       </svg>{% endif %}{{ brand }}</strong>

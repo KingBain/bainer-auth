@@ -1,0 +1,29 @@
+.welcome main { width:min(100%,38rem); padding:clamp(1.4rem,5vw,3rem) }
+.welcome strong { font-size:1.2rem; letter-spacing:-.03em }
+.welcome a, .editor a { font-size:.9rem; font-weight:600 }
+.hero { text-align:center; margin:3.5rem auto; max-width:26rem }
+.hero svg { color:var(--accent); background:radial-gradient(circle,#23bea628,transparent 70%); }
+.hero h1 { font-size:clamp(2rem,6vw,3.1rem); margin:1rem 0 }
+footer { border-top:1px solid var(--line); padding-top:1.25rem; display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between; color:var(--muted); font-size:.9rem }
+.editor main { width:min(100%,68rem) }
+.editor nav { display:flex; gap:.5rem; flex-wrap:wrap; margin:1.5rem 0 }
+.editor nav a { border-radius:2rem; padding:.5rem 1rem; text-decoration:none; border:1px solid var(--line) }
+.editor [aria-current=page], .save { background:var(--accent); color:var(--card) }
+.layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2rem; margin-top:1rem }
+fieldset, input, textarea, select { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:.6rem; max-width:100%; padding:.6rem }
+fieldset { margin:1rem 0; padding:1rem; min-width:0 }
+legend { font-weight:600 }
+label { display:block; margin:.8rem 0; font-size:.9rem }
+label select, input:not([type=checkbox],[type=color]), textarea { display:block; width:100%; margin-top:.4rem }
+textarea { min-height:5rem }
+input[type=color] { padding:.1rem; vertical-align:middle }
+.save { padding:.75rem 1.5rem; font-weight:600 }
+aside { position:sticky; top:1rem; align-self:start }
+.preview { padding:1.5rem; background:var(--bg); border-radius:1rem; margin-top:.75rem; color:var(--ink) }
+.preview[data-theme=velo514] { background:url(/assets/montreal.svg) bottom center/auto 55% repeat-x,linear-gradient(#12395d,#326d86,#ffc178) }
+article { background:var(--card); border-radius:1rem; padding:1.5rem }
+@media(max-width:760px) {
+  .layout { display:flex; flex-direction:column-reverse }
+  aside { position:static; width:100% }
+  .preview { padding:.75rem }
+}
