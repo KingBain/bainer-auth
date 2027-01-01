@@ -2,12 +2,20 @@
 
 OpenID Connect provider for **https://auth.bainer.ca** on WHC shared hosting. This package uses SimpleSAMLphp 2.5.6, its OIDC module 6.8.2, Cirrus Identity authoauth2 5.2.0 and the Apple adapter 0.5.0. Google and Microsoft use the provider's UserInfo subject. A provider prefix keeps different accounts separate. No email-based merging or local player passwords. SAML IdP mode is off.
 
-## Choose your ZIP
+## Source layout
 
-- **app-whc-public.zip** includes the web application and Composer dependencies. Extract this one on WHC.
-- **app-source-public.zip** contains the packaging source, configuration, dependency lock and tests for rebuilding. It does not contain an installed server.
+**WHC packaging is paused.** This checkout contains source code. Do not upload it to a web root. The previous packaging script and GitHub Actions workflow remain in [Git history](https://github.com/KingBain/bainer-auth/tree/9ae4943). There is no replacement build yet.
 
-Download the latest successful **WHC deployment packages** artifact in [Actions](https://github.com/KingBain/bainer-auth/actions). If downloaded as a combined artifact, unzip that outer archive on your computer first. SHA256SUMS covers the two inner archives.
+- `ssP/` holds the complete [SimpleSAMLphp v2.5.6 source](https://github.com/simplesamlphp/simplesamlphp/tree/fb4e0f9d5c7f303c4a9e24cd2af04c9545b50459) at commit `fb4e0f9d5c7f303c4a9e24cd2af04c9545b50459`. It is tracked directly in Git. Its nested workflows are upstream reference files.
+- `modules/` holds our accessui and sociallogin modules. Their runtime destination is the application's modules directory alongside the built-in modules.
+- `patches/` holds local modifications to apply to a staging copy of SSP. Keep the upstream files unchanged for comparison.
+- `overlay/` contains gateway configuration, PHP entry points and public assets. Its contents belong at the application root in staging.
+- `webroot/` contains the public dispatcher and rewrite rules.
+- The root Composer files define the gateway dependencies for a staged SSP application. The Composer files inside `ssP/` describe upstream alone. Running Composer in the repository root will not assemble the gateway.
+
+## Previous WHC packages
+
+The installation and administration notes below apply to existing WHC packages. The old `app-whc-public.zip` included the runtime and dependencies. The old `app-source-public.zip` contained packaging sources only.
 
 ## WHC installation
 
@@ -43,9 +51,13 @@ Register this same upstream callback for each enabled web provider.
 
 Use [OIDC clients](https://auth.bainer.ca/oidc/admin/clients) to register a public browser client. Choose authorization code only, S256 PKCE, the riders source and openid scope. Set the allowed web origin to https://kingbain.github.io for the current game. Register the exact game callback only once the game implements it. Do not reuse the FitnessSyncer callback or the upstream linkback. Do not put client secrets in the game. The game and ghost API are separate projects and still need OIDC integration and authorization checks. A successful provider login does not grant beta access by itself.
 
-## Updates and rebuilding
+## Maintaining the fork
 
-Build from a clean checkout using Git, PHP 8.4 with the above modules plus PDO SQLite for tests, Composer 2, Bash, tar, zip and unzip. Run `bash build.sh`. The build verifies the upstream commit, installs locked dependencies, audits packages, applies the checked URL patch and packages the runtime, tests disposable SQLite migrations, subject separation and provider requests, then tests the ZIPs. No provider credentials are used in these tests. Test real login, logout, MariaDB and client consent on the host before production.
+For an upgrade, compare the new upstream release with the pinned commit, refresh `ssP/` and update the recorded version and commit here. Compare the upstream Composer changes with the gateway manifest and lockfile. Review `patches/patch-routes.php` against `ssP/src/SimpleSAML/Module.php`. Retain upstream licenses.
+
+The previous workflow's Composer audit, smoke tests and browser contrast check are paused along with packaging. Run the smoke test only against a disposable, assembled installation. Verify login, logout, MariaDB migrations and consent before deploying a future package.
+
+## Upgrading an existing WHC installation
 
 Keep credentials outside the repository. To upgrade, back up the database and private, stage the new ZIP outside the live site. Replace the application and public files during maintenance, preserving private, all three access files and any WHC PHP handler directives. Repeat both HTTP checks, rerun migrations and recheck login. Never leave backups or extracted source in the document root. Keep the previous database snapshot with the old application for rollback. Rebuild for upstream security updates. The main package uses the upstream [SimpleSAMLphp](https://github.com/simplesamlphp/simplesamlphp/tree/v2.5.6) project manifest with development dependencies removed and federation providers added. Retain upstream licenses when redistributing.
 
@@ -59,7 +71,7 @@ This is a breaking deployment. Stage in a fresh document root. Do not unzip over
 4. Change the provider callbacks to **https://auth.bainer.ca/authoauth2/linkback**. Remove the old module.php segment from bookmarks and pinned API URLs. Refresh clients from [discovery](https://auth.bainer.ca/.well-known/openid-configuration). The issuer and game return URL stay unchanged.
 5. Switch roots, verify both probes and the discovery endpoints, and test admin, sign-in, language switching and logout. To roll back, restore the old root, database, callbacks and cron job together.
 
-The only public PHP file is index.php. The build patches URL generation and request reconstruction in the pinned SSP Module class. The dispatcher stays inside the protected app. Review patch-routes.php on every SSP update. Keep assets/ exclusively for packaged public static content.
+The only public PHP file is index.php. The legacy build patched URL generation and request reconstruction in the pinned SSP Module class. The dispatcher stays inside the protected app. Review patches/patch-routes.php on every SSP update. Keep assets/ exclusively for packaged public static content.
 
 ## Branding & Themes
 

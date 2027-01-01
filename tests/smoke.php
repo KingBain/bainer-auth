@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Used by build.sh only, in its private temporary staging directory.
+// Use only with a disposable, fully assembled staging directory.
 $app = realpath($argv[1]);
 $dir = dirname($app) . '/private';
 if (!is_file($dir . "/blocked.txt") || file_exists($dir . "/settings.php") || file_exists($dir . "/ready")) throw new RuntimeException('Use a fresh build tree.');
