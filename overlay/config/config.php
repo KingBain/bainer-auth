@@ -28,6 +28,9 @@ $config = array_replace($config, [
     'session.phpsession.savepath' => dirname(__DIR__) . '/var/sessions',
     'trusted.url.domains' => ['auth.bainer.ca', 'accounts.google.com', 'login.microsoftonline.com', 'appleid.apple.com'],
     'enable.saml20-idp' => false,
-    'module.enable' => array_fill_keys(['admin','core','saml','oidc','authoauth2','multiauth','bainer'], true),
+    'theme.use' => 'accessui:modern',
+    'language.available' => ['fr', 'en'],
+    'language.default' => 'fr',
+    'module.enable' => array_fill_keys(['admin','core','saml','oidc','authoauth2','multiauth','bainer','accessui'], true),
 ]);
 $config['module.enable']['cron'] = PHP_SAPI === 'cli';

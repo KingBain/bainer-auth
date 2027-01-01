@@ -1,0 +1,11 @@
+{% extends "access.twig" %}
+{% set pagetitle = wasLogoutActionCalled
+    ? (currentLanguage == 'fr' ? 'Déconnexion réussie' : 'Signed out')
+    : (currentLanguage == 'fr' ? 'Échec de la déconnexion' : 'Sign-out failed') %}
+{% block panel %}
+  {% if wasLogoutActionCalled %}
+    <p>{{ fr ? 'Vous pouvez fermer cette fenêtre.' : 'You can close this window.' }}</p>
+  {% else %}
+    <p>{{ fr ? 'La session est introuvable ou a expiré.' : 'The session was not found or has expired.' }}</p>
+  {% endif %}
+{% endblock %}

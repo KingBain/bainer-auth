@@ -45,6 +45,8 @@ mkdir "$tmp/check"
 unzip -q "$tmp/bainer-auth-whc-public.zip" -d "$tmp/check"
 cd "$tmp/check"
 for path in .htaccess bainer-auth/.htaccess bainer-private/.htaccess; do test -s "$path"; done
+test -s assets/access-v1.css
+test -s bainer-auth/modules/accessui/themes/modern/default/access.twig
 php "$root/tests/smoke.php" "$tmp/check/bainer-auth"
 cd "$root"
 git archive --prefix=bainer-auth-source/ --format=zip -o "$tmp/bainer-auth-source-public.zip" HEAD
