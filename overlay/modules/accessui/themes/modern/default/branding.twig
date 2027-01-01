@@ -1,0 +1,14 @@
+{% extends "base.twig" %}
+{% set frontpage_section = 'branding' %}
+{% set pagetitle = currentLanguage == 'fr' ? 'Identité visuelle' : 'Branding & Themes' %}
+{% block preload %}
+  <link rel="stylesheet" href="{{ asset('css/admin.css', 'admin') }}">
+  <link rel="stylesheet" href="/assets/portal.css">
+{% endblock %}
+{% block content %}
+  {% include '@admin/includes/menu.twig' %}
+  <section class="editor" lang="en">{{ editorForm }}</section>
+{% endblock %}
+{% block postload %}
+  <script defer src="/assets/editor.js"></script>
+{% endblock %}

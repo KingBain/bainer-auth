@@ -95,4 +95,13 @@ foreach (['gateway-panel', '/assets/site.css', 'gateway-brand', $saved['themes']
 foreach (['admin:config.twig', 'oidc:base.twig', 'error.twig'] as $view) {
     (new SimpleSAML\XHTML\Template(SimpleSAML\Configuration::getInstance(), $view))->compile();
 }
+$editor = new SimpleSAML\XHTML\Template(SimpleSAML\Configuration::getInstance(), 'branding.twig');
+$editor->data['editorForm'] = new Twig\Markup('<form id="settings"></form>', 'UTF-8');
+$menu = new SimpleSAML\Module\admin\Controller\Menu();
+$menu->addOption('logout', '/logout-test', 'Log out');
+$menu->insert($editor);
+$editorHtml = $editor->getTwig()->render('branding.twig', $editor->data + $context);
+foreach (['gateway-brand', 'frontpage-menu', '/admin/test', '/logout-test', '/admin/branding" aria-current="page"', 'id="settings"'] as $marker) {
+    if (!str_contains($editorHtml, $marker)) throw new RuntimeException("Missing editor navigation: $marker");
+}
 echo "Offline smoke checks passed.\n";
