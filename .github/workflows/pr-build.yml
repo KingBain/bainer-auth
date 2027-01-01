@@ -1,0 +1,80 @@
+name: Gateway build
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gateway-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test gateway
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, curl, dom, gd, gmp, intl, mbstring, pdo_mysql, pdo_sqlite, soap, sodium, xml, zip
+          tools: composer:v2
+          coverage: none
+
+      - name: Install locked gateway dependencies
+        run: |
+          site="$RUNNER_TEMP/site"
+          mkdir "$site"
+          cp -a ssP "$site/app"
+          cp composer.json composer.lock "$site/app/"
+          cd "$site/app"
+          composer validate --check-lock --no-check-publish
+          composer install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts
+          composer check-platform-reqs --no-dev
+
+      - name: Assemble disposable gateway
+        run: |
+          site="$RUNNER_TEMP/site"
+          app="$site/app"
+          cp -a modules/. "$app/modules/"
+          cp -a overlay/. "$app/"
+          php patches/patch-routes.php "$app/src/SimpleSAML/Module.php"
+          mkdir -p "$app"/var/{cache,log,sessions,oidc}
+          cp -a webroot/. "$site/"
+          mv "$app/public/assets" "$site/assets"
+          mkdir -m 700 "$site/private"
+          cp settings.example.php "$site/private/"
+          for dir in "$app" "$site/private"; do
+            cp deny.htaccess "$dir/.htaccess"
+            echo 'Access must be denied' > "$dir/blocked.txt"
+          done
+          test -s "$site/.htaccess"
+          test -s "$site/index.php"
+          test -d "$site/assets/base/css"
+          test -s "$app/modules/oidc/config/module_oidc.php.dist"
+          test -s "$app/modules/authoauth2/src/ConfigTemplate.php"
+
+      - name: Lint gateway and patched SSP
+        run: |
+          find modules overlay webroot patches tests settings.example.php \
+            "$RUNNER_TEMP/site/app/src" -name '*.php' -print0 | xargs -0 -n 50 php -l > /dev/null
+
+      - name: Test both installed modules
+        run: |
+          php "$RUNNER_TEMP/site/app/modules/accessui/tests/run.php"
+          php "$RUNNER_TEMP/site/app/modules/sociallogin/tests/run.php"
+
+      - name: Run offline gateway smoke test with SQLite
+        shell: bash
+        run: |
+          # Some initialization failures exit with status zero and a message.
+          php tests/smoke.php "$RUNNER_TEMP/site/app" | tee "$RUNNER_TEMP/smoke.log"
+          grep -Fxq 'Offline smoke checks passed.' "$RUNNER_TEMP/smoke.log"
