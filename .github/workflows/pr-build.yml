@@ -40,11 +40,21 @@ jobs:
           composer install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts
           composer check-platform-reqs --no-dev
 
-      - name: Assemble disposable gateway
+      - name: Stage local modules
         run: |
           site="$RUNNER_TEMP/site"
           app="$site/app"
           cp -a modules/. "$app/modules/"
+
+      - name: Test standalone modules before patching SSP routes
+        run: |
+          php "$RUNNER_TEMP/site/app/modules/accessui/tests/run.php"
+          php "$RUNNER_TEMP/site/app/modules/sociallogin/tests/run.php"
+
+      - name: Apply gateway configuration and route patch
+        run: |
+          site="$RUNNER_TEMP/site"
+          app="$site/app"
           cp -a overlay/. "$app/"
           php patches/patch-routes.php "$app/src/SimpleSAML/Module.php"
           mkdir -p "$app"/var/{cache,log,sessions,oidc}
@@ -66,11 +76,6 @@ jobs:
         run: |
           find modules overlay webroot patches tests settings.example.php \
             "$RUNNER_TEMP/site/app/src" -name '*.php' -print0 | xargs -0 -n 50 php -l > /dev/null
-
-      - name: Test both installed modules
-        run: |
-          php "$RUNNER_TEMP/site/app/modules/accessui/tests/run.php"
-          php "$RUNNER_TEMP/site/app/modules/sociallogin/tests/run.php"
 
       - name: Run offline gateway smoke test with SQLite
         shell: bash
