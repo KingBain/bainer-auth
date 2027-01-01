@@ -33,7 +33,7 @@ jobs:
           app="$RUNNER_TEMP/app"
           cp -a ssP "$app"
           cp composer.json composer.lock "$app/"
-          composer install --working-dir="$app" --no-dev --no-scripts --no-interaction --prefer-dist --no-progress
+          composer install --working-dir="$app" --no-dev --no-autoloader --no-scripts --no-interaction --prefer-dist --no-progress
           cp -a modules/. "$app/modules/"
           cp -a overlay/. "$app/"
           cp -a patches webroot "$app/"
@@ -42,7 +42,8 @@ jobs:
       - name: Analyse upstream and gateway PHP at level 5
         run: |
           cd "$RUNNER_TEMP/app"
-          printf 'parameters:\n    level: 5\n' > "$RUNNER_TEMP/scan.neon"
+          # Resolve dependencies statically without booting the SSP module loader.
+          printf 'parameters:\n    level: 5\n    scanDirectories:\n        - app/vendor\n    parallel:\n        maximumNumberOfProcesses: 1\n' > "$RUNNER_TEMP/scan.neon"
           status=0
           phpstan analyse -c "$RUNNER_TEMP/scan.neon" --no-progress --memory-limit=1G \
             --error-format=json src modules config patches webroot public ./*.php \
