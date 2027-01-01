@@ -32,4 +32,8 @@ foreach (['google', 'microsoft'] as $id) {
 }
 if (!Source::getById('riders') || !password_verify(trim(file_get_contents("$dir/initial-password.txt")),
     file_get_contents("$dir/admin.hash"))) throw new RuntimeException('Initialization failed.');
+foreach (['multiauth:selectsource.twig', 'oidc:logout.twig', 'access.twig'] as $view) {
+    $template = new SimpleSAML\XHTML\Template(SimpleSAML\Configuration::getInstance(), $view);
+    $template->compile();
+}
 echo "Offline smoke checks passed.\n";
