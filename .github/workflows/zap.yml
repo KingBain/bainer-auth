@@ -1,0 +1,161 @@
+name: ZAP baseline
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '37 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zap-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  baseline:
+    name: Passive gateway review
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, curl, dom, gd, gmp, intl, mbstring, pdo_mysql, pdo_sqlite, soap, sodium, xml, zip
+          tools: composer:v2
+          coverage: none
+
+      - name: Install locked gateway dependencies
+        run: |
+          site="$RUNNER_TEMP/site"
+          mkdir "$site"
+          cp -a ssP "$site/app"
+          cp composer.json composer.lock "$site/app/"
+          cd "$site/app"
+          composer validate --check-lock --no-check-publish
+          composer install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts
+          composer check-platform-reqs --no-dev
+
+      - name: Stage local modules
+        run: |
+          site="$RUNNER_TEMP/site"
+          app="$site/app"
+          cp -a modules/. "$app/modules/"
+
+      - name: Apply gateway configuration and route patch
+        run: |
+          site="$RUNNER_TEMP/site"
+          app="$site/app"
+          cp -a overlay/. "$app/"
+          php patches/patch-routes.php "$app/src/SimpleSAML/Module.php"
+          mkdir -p "$app"/var/{cache,log,sessions,oidc}
+          cp -a webroot/. "$site/"
+          mv "$app/public/assets" "$site/assets"
+          mkdir -m 700 "$site/private"
+          cp settings.example.php "$site/private/"
+          for dir in "$app" "$site/private"; do
+            cp deny.htaccess "$dir/.htaccess"
+            echo 'Access must be denied' > "$dir/blocked.txt"
+          done
+          test -s "$site/.htaccess"
+          test -s "$site/index.php"
+          test -d "$site/assets/base/css"
+          test -s "$app/modules/oidc/config/module_oidc.php.dist"
+          test -s "$app/modules/authoauth2/src/ConfigTemplate.php"
+
+      - name: Run offline gateway smoke test with SQLite
+        shell: bash
+        run: |
+          # Some initialization failures exit with status zero and a message.
+          php tests/smoke.php "$RUNNER_TEMP/site/app" | tee "$RUNNER_TEMP/smoke.log"
+          grep -Fxq 'Offline smoke checks passed.' "$RUNNER_TEMP/smoke.log"
+
+      - name: Serve the fixture over isolated HTTPS
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y acl apache2 libapache2-mod-php8.4
+          sudo systemctl stop apache2
+          sudo a2dismod -f mpm_event
+          sudo a2enmod mpm_prefork php8.4 rewrite ssl
+          sudo a2dissite 000-default
+          site="$RUNNER_TEMP/site"
+          sed -i 's/auth\.bainer\.ca/127.0.0.1/g' "$site"/app/config/{config,module_oidc}.php "$site/.htaccess"
+          sudo setfacl -m u:www-data:--x "$RUNNER_TEMP" /home/runner /home/runner/work
+          sudo chown -R www-data:www-data "$site/private" "$site/app/var"
+          sudo openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 \
+            -addext subjectAltName=IP:127.0.0.1 -keyout /etc/ssl/private/fixture.key -out /etc/ssl/fixture.crt
+          sudo tee /etc/apache2/sites-enabled/fixture.conf >/dev/null <<EOF
+          ServerName 127.0.0.1
+          <VirtualHost *:443>
+              DocumentRoot "$site"
+              SSLEngine on
+              SSLCertificateFile /etc/ssl/fixture.crt
+              SSLCertificateKeyFile /etc/ssl/private/fixture.key
+              <Directory "$site">
+                  AllowOverride All
+                  Require all granted
+              </Directory>
+          </VirtualHost>
+          EOF
+
+          # Only loopback exists in this network namespace. Apache and ZAP share it.
+          docker run -d --name zap --network none ghcr.io/zaproxy/zaproxy:stable sleep infinity
+          pid=$(docker inspect -f '{{.State.Pid}}' zap)
+          sudo nsenter -t "$pid" -n apache2ctl start
+          docker exec zap curl -kfSs --retry 5 --retry-connrefused https://127.0.0.1/ > "$RUNNER_TEMP/home"
+          grep -q '<html lang="fr">' "$RUNNER_TEMP/home"
+
+      - name: Collect passive alerts
+        run: |
+          docker exec -u root zap install -d -o zap /zap/wrk
+          docker exec zap zap-baseline.py -t https://127.0.0.1/ -m 1 -T 5 -I -r baseline.html -J baseline.json
+          mkdir reports
+          for file in baseline.html baseline.json; do
+            docker cp "zap:/zap/wrk/$file" reports/
+            test -s "reports/$file"
+          done
+
+      - name: Summarize findings
+        run: |
+          python3 - <<'PY'
+          import collections, html, json, os
+          from pathlib import Path
+
+          sites = json.loads(Path("reports/baseline.json").read_text())["site"]
+          if not sites or any(site["@host"] != "127.0.0.1" for site in sites):
+              raise SystemExit("Missing or unexpected ZAP target")
+          alerts = [a for site in sites for a in site["alerts"]]
+          counts = collections.Counter(int(a["riskcode"]) for a in alerts)
+          levels = ["Informational", "Low", "Medium", "High"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print("## ZAP passive review", file=out)
+              print("Unauthenticated local HTTPS fixture. Findings are advisory. Download **zap-report** for HTML and JSON.\n", file=out)
+              print(" · ".join(f"{levels[i]} {counts[i]}" for i in reversed(range(4))), file=out)
+              if alerts:
+                  print("\n| Risk | Rule | Finding | Instances |\n|---|---|---|---:|", file=out)
+              for a in sorted(alerts, key=lambda a: -int(a["riskcode"])):
+                  name = html.escape(a["alert"]).replace("|", "&#124;")
+                  print(f'| {levels[int(a["riskcode"])]} | {int(a["pluginid"])} | {name} | {int(a["count"])} |', file=out)
+          PY
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: zap-report
+          path: |
+            reports/baseline.html
+            reports/baseline.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Stop local fixture
+        if: always()
+        run: |
+          sudo apache2ctl stop || true
+          docker rm -f zap || true
