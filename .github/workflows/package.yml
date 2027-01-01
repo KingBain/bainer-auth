@@ -19,6 +19,13 @@ jobs:
           tools: composer:v2
           coverage: none
       - run: bash build.sh
+      - name: Check notice contrast in Chrome
+        run: |
+          dir=$(mktemp -d)
+          unzip -q dist/app-whc-public.zip 'assets/*' -d "$dir"
+          cp tests/notices.html "$dir/"
+          google-chrome --headless --no-sandbox --disable-gpu --dump-dom "file://$dir/notices.html" > "$dir/result.html"
+          grep -q '<body .*data-result="pass"' "$dir/result.html"
       - uses: actions/upload-artifact@v4
         with:
           name: auth-packages
