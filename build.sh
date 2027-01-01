@@ -26,7 +26,7 @@ rm -rf vendor/simplesamlphp/xml-security/resources/keys modules/authoauth2/sampl
 rm -rf modules/oidc/docker modules/authoauth2/.test-secrets modules/authoauth2/docker
 find modules vendor -type d \( -name tests -o -name .github \) -prune -exec rm -rf {} +
 if find . -type f \( -name "*.key" -o -name "*.p8" -o -name "settings.php" -o -name "admin.hash" \) -print | grep .; then exit 1; fi
-find config modules/bainer -name "*.php" -print0 | xargs -0 -n1 php -l
+find config modules/bainer modules/accessui -name "*.php" -print0 | xargs -0 -n1 php -l
 cd "$site"
 cp -R "$root/webroot/." .
 mv bainer-auth/public/assets .
@@ -46,6 +46,7 @@ unzip -q "$tmp/bainer-auth-whc-public.zip" -d "$tmp/check"
 cd "$tmp/check"
 for path in .htaccess bainer-auth/.htaccess bainer-private/.htaccess; do test -s "$path"; done
 test -s assets/access-v1.css
+for asset in velo514.css velo514-mark.svg montreal.svg; do test -s "assets/$asset"; done
 test -s bainer-auth/modules/accessui/themes/modern/default/access.twig
 php "$root/tests/smoke.php" "$tmp/check/bainer-auth"
 cd "$root"
