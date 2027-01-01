@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "640aa7d9d46153307080136e6e1def60",
+    "content-hash": "108b0d135f591433193a32675c237fce",
     "packages": [
         {
             "name": "gettext/gettext",
@@ -1548,16 +1548,16 @@
         },
         {
             "name": "simplesamlphp/simplesamlphp-assets-base",
-            "version": "v2.5.15",
+            "version": "v2.6.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/simplesamlphp/simplesamlphp-assets-base.git",
-                "reference": "6c65cfe90415e2922a9a2ace2bbb72761525fa35"
+                "reference": "ebd08bdd7b3e50cf3520a4adf652fdb28e7cd9dd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/simplesamlphp/simplesamlphp-assets-base/zipball/6c65cfe90415e2922a9a2ace2bbb72761525fa35",
-                "reference": "6c65cfe90415e2922a9a2ace2bbb72761525fa35",
+                "url": "https://api.github.com/repos/simplesamlphp/simplesamlphp-assets-base/zipball/ebd08bdd7b3e50cf3520a4adf652fdb28e7cd9dd",
+                "reference": "ebd08bdd7b3e50cf3520a4adf652fdb28e7cd9dd",
                 "shasum": ""
             },
             "require": {
@@ -1578,9 +1578,10 @@
             "description": "Assets for the SimpleSAMLphp main repository",
             "support": {
                 "issues": "https://github.com/simplesamlphp/simplesamlphp-assets-base/issues",
-                "source": "https://github.com/simplesamlphp/simplesamlphp-assets-base/tree/v2.5.15"
+                "source": "https://github.com/simplesamlphp/simplesamlphp-assets-base/tree/v2.6.3"
             },
-            "time": "2026-05-31T03:32:51+00:00"
+            "time": "2026-12-27T04:13:08+00:00",
+            "published-time": "2026-12-27T04:13:13+00:00"
         },
         {
             "name": "simplesamlphp/xml-common",
