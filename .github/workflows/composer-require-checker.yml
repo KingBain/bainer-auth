@@ -1,0 +1,56 @@
+name: Composer Require Checker
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 11 * * 1' # Monday, UTC
+
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, curl, dom, gd, gmp, intl, mbstring, pdo_mysql, pdo_sqlite, soap, sodium, xml
+          tools: composer:v2, composer-require-checker
+          coverage: none
+      - name: Check gateway and core against the gateway manifest
+        run: |
+          app="$RUNNER_TEMP/app"
+          cp -a ssP "$app"
+          cp composer.json composer.lock "$app/"
+          composer install --working-dir="$app" --no-dev --no-scripts --no-interaction --prefer-dist --no-progress
+          cp -a modules/. "$app/modules/"
+          cp -a overlay/. "$app/"
+          cp -a patches webroot settings.example.php "$app/"
+          git ls-files -- 'modules/*.php' 'overlay/*.php' 'patches/*.php' 'webroot/*.php' settings.example.php |
+            sed 's|^overlay/||' | jq -R -s 'split("\n") | map(select(length > 0))' > "$RUNNER_TEMP/sources.json"
+          cd "$app"
+          jq --slurpfile paths "$RUNNER_TEMP/sources.json" '.["scan-files"] = $paths[0]' \
+            tools/composer-require-checker.json > checker.json
+          status=0
+          composer-require-checker check --config-file=checker.json --output=json composer.json \
+            > "$RUNNER_TEMP/dependencies.json" || status=$?
+          test "$status" -le 1
+          jq -e 'type == "object" or type == "array"' "$RUNNER_TEMP/dependencies.json"
+          if [ "$status" -eq 1 ]; then
+            echo "Unknown symbols found. Review dependencies.json." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: composer-require-checker
+          path: ${{ runner.temp }}/dependencies.json
+          retention-days: 14
+          if-no-files-found: error

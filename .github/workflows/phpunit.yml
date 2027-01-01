@@ -1,0 +1,33 @@
+name: PHPUnit
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 8 * * 1' # Monday, UTC
+
+permissions:
+  contents: read
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ssp
+      - name: Run SSP unit tests
+        working-directory: ssP
+        run: vendor/bin/phpunit --no-coverage --log-junit "$RUNNER_TEMP/junit.xml"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: success() || failure()
+        with:
+          name: phpunit
+          path: ${{ runner.temp }}/junit.xml
+          retention-days: 14
+          if-no-files-found: warn

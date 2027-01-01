@@ -1,0 +1,40 @@
+name: PHP_CodeSniffer
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 10 * * 1' # Monday, UTC
+
+permissions:
+  contents: read
+
+jobs:
+  phpcs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ssp
+      - name: Check SSP and gateway coding standards
+        working-directory: ssP
+        run: |
+          status=0
+          vendor/bin/phpcs --standard=phpcs.xml --extensions=php --report=json \
+            --report-file="$RUNNER_TEMP/phpcs.json" \
+            src modules public tests ../modules ../overlay ../patches ../webroot ../settings.example.php || status=$?
+          # Existing style violations are advisory. Fail for tool errors or empty runs.
+          test "$status" -le 3
+          jq -e '(.files | length) > 0 and (.totals.errors | type == "number")' "$RUNNER_TEMP/phpcs.json"
+          jq -r '.totals | "PHPCS reported \(.errors) errors and \(.warnings) warnings."' "$RUNNER_TEMP/phpcs.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: phpcs
+          path: ${{ runner.temp }}/phpcs.json
+          retention-days: 14
+          if-no-files-found: error
