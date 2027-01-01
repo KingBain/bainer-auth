@@ -1,0 +1,61 @@
+name: Codecov
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 9 * * 1' # Monday, UTC
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ssp
+        with:
+          coverage: pcov
+      - name: Measure SSP test coverage
+        working-directory: ssP
+        run: |
+          vendor/bin/phpunit --coverage-text --coverage-clover "$RUNNER_TEMP/clover.xml"
+          test -s "$RUNNER_TEMP/clover.xml"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ssp-coverage
+          path: ${{ runner.temp }}/clover.xml
+          retention-days: 14
+          if-no-files-found: error
+
+  publish:
+    needs: coverage
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: ssp-coverage
+          path: reports
+      - uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v6
+        with:
+          use_oidc: true
+          disable_search: true
+          files: reports/clover.xml
+          flags: ssp
+          fail_ci_if_error: true

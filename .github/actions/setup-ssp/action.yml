@@ -1,0 +1,23 @@
+name: Prepare SSP test tools
+description: Install the upstream development lockfile in the runner checkout
+inputs:
+  coverage:
+    description: PHP coverage driver
+    default: none
+runs:
+  using: composite
+  steps:
+    - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+      with:
+        php-version: '8.4'
+        extensions: bcmath, curl, dom, gd, gmp, intl, mbstring, mysql, pdo_sqlite, soap, sodium, xml
+        tools: composer:v2
+        coverage: ${{ inputs.coverage }}
+        ini-values: pcov.directory=${{ github.workspace }}/ssP
+    - shell: bash
+      working-directory: ssP
+      run: |
+        cp config/config.php.dist config/config.php
+        sudo install -d -o "$(id -u)" -g "$(id -g)" /var/cache/simplesamlphp
+        export COMPOSER_ROOT_VERSION="$(composer config extra.branch-alias.dev-master)"
+        composer install --no-interaction --no-progress --prefer-dist --optimize-autoloader
