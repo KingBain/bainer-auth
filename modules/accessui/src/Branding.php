@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 namespace SimpleSAML\Module\accessui;
 
+use SimpleSAML\Configuration;
+use SimpleSAML\Module;
+use SimpleSAML\Utils\HTTP;
 use SimpleSAML\Auth\State;
 use SimpleSAML\Module\multiauth\Auth\Source\MultiAuth;
 use SimpleSAML\XHTML\TemplateControllerInterface;
@@ -15,22 +18,28 @@ final class Branding implements TemplateControllerInterface
     public function display(array &$data): void
     {
         $config = Themes::load();
-        $data['accessBrand'] = $config['default'];
-        $data['skin'] = $config['themes'][$config['default']];
-        if (!isset($data['sources'], $data['authstate']) || !is_string($data['authstate'])) {
-            return;
+        $settings = Configuration::getInstance();
+        $key = $config['default'];
+        $source = $settings->getOptionalString('accessui.source', null);
+        if ($source && isset($data['sources'], $data['authstate']) && is_string($data['authstate'])) {
+            // Only trust the saved MultiAuth state, never a query parameter.
+            $state = State::loadState($data['authstate'], MultiAuth::STAGEID, true);
+            $key = self::resolve($state ?? [], $config['clients'], $config['themes'], $key, $source);
         }
-        // Same stage as DiscoController. Never select a client from query parameters or a session-wide last login.
-        $state = State::loadState($data['authstate'], MultiAuth::STAGEID, true);
-        $key = self::resolve($state ?? [], $config['clients'], $config['themes'], $config['default']);
+        $data['accessHome'] = (new HTTP())->getBaseURL();
+        $data['accessAdmin'] = Module::getModuleURL('admin/');
+        $data['accessEditor'] = Module::getModuleURL('accessui/branding');
+        $data['accessAssets'] = Module::getModuleURL('accessui/assets/');
+        $data['accessStyle'] = $settings->getOptionalArray('accessui.styles', [])[$key] ?? '';
+        $data['accessPreview'] = $settings->getOptionalString('accessui.previewCss', '');
         $data['accessBrand'] = $key;
         $data['skin'] = $config['themes'][$key];
     }
 
-    public static function resolve(array $state, array $clients, array $themes = ['velo514'=>true], string $default = 'default'): string
+    public static function resolve(array $state, array $clients, array $themes, string $default, string $source): string
     {
         $id = $state['Destination']['entityid'] ?? null;
-        if (!is_string($id) || $id === '' || ($state[MultiAuth::AUTHID] ?? null) !== 'riders') {
+        if (!is_string($id) || $id === '' || ($state[MultiAuth::AUTHID] ?? null) !== $source) {
             return $default;
         }
         $key = $clients[$id] ?? null;

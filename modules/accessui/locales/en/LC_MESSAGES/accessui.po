@@ -9,12 +9,6 @@ msgstr "Français"
 msgid "Sign in"
 msgstr "Sign in"
 
-msgid "Welcome to Vélo 514"
-msgstr "Welcome to Vélo 514"
-
-msgid "Sign in to save your rides and compete with other cyclists."
-msgstr "Sign in to save your rides and compete with other cyclists."
-
 msgid "Choose an account to continue."
 msgstr "Choose an account to continue."
 

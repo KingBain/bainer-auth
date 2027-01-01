@@ -5,41 +5,43 @@ namespace SimpleSAML\Module\accessui;
 
 use InvalidArgumentException;
 use RuntimeException;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use SimpleSAML\Configuration;
 
 final class Themes
 {
-    private const DIR = __DIR__ . '/../../../../private/branding';
+    public static function directory(): string
+    {
+        return rtrim(Configuration::getInstance()->getPathValue('accessui.storage', 'data/accessui'), '/');
+    }
 
     public static function load(): array
     {
-        $file = self::DIR . '/themes.json';
+        $file = self::directory() . '/themes.json';
         if (is_file($file)) {
             return json_decode(file_get_contents($file), true, 32, JSON_THROW_ON_ERROR);
         }
         $base = [
-            'name'=>'auth.bainer.ca', 'mode'=>'auto', 'accent'=>'', 'colour'=>'',
+            'name'=>'Sign in', 'mode'=>'auto', 'accent'=>'', 'colour'=>'',
             'logo'=>'', 'background'=>'', 'favicon'=>'', 'css'=>'',
             'enTitle'=>'Sign in', 'frTitle'=>'Connexion',
             'enText'=>'Choose an account to continue.', 'frText'=>'Choisissez un compte pour continuer.',
         ];
-        $velo = [
-            'name'=>'Vélo 514', 'logo'=>'/assets/velo514-mark.svg', 'favicon'=>'/assets/velo514-mark.svg',
-            'enTitle'=>'Welcome to Vélo 514', 'frTitle'=>'Bienvenue sur Vélo 514',
-            'enText'=>'Sign in to save your rides and compete with other cyclists.',
-            'frText'=>'Connectez-vous pour enregistrer vos sorties et affronter d’autres cyclistes.',
-        ] + $base;
+        $themes = ['default' => $base];
+        foreach (Configuration::getInstance()->getOptionalArray('accessui.themes', []) as $id => $values) {
+            $themes[$id] = $values + $base;
+        }
         return [
-            'default'=>'default', 'themes'=>['default'=>$base, 'velo514'=>$velo],
+            'default'=>'default', 'themes'=>$themes,
             'clients'=>Configuration::getInstance()->getOptionalArray('accessui.clients', []),
         ];
     }
 
     private static function write(string $file, string $bytes): void
     {
-        $temp = tempnam(self::DIR, 'tmp');
+        $temp = tempnam(self::directory(), 'tmp');
         if (!$temp || file_put_contents($temp, $bytes) !== strlen($bytes)
-            || !rename($temp, self::DIR . '/' . $file)) {
+            || !rename($temp, self::directory() . '/' . $file)) {
             throw new RuntimeException('Cannot write branding.');
         }
     }
@@ -48,13 +50,13 @@ final class Themes
     {
         $file = hash('sha256', $bytes) . '.' . $ext;
         self::write($file, $bytes);
-        return '/branding-assets/' . $file;
+        return \SimpleSAML\Module::getModuleURL('accessui/media/' . $file);
     }
 
-    private static function image(array $file): string
+    private static function image(UploadedFile $file): string
     {
-        $path = $file['tmp_name'];
-        if ($file['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($path) || filesize($path) > 2097152) {
+        $path = $file->getPathname();
+        if (!$file->isValid() || filesize($path) > 2097152) {
             throw new InvalidArgumentException('Upload failed. Maximum size is 2 MiB.');
         }
         $info = @getimagesize($path);
@@ -95,10 +97,16 @@ final class Themes
                 $css .= "$property:$value;";
             }
         }
-        if (!is_dir(self::DIR)) mkdir(self::DIR, 0700);
+        $directory = self::directory();
+        if (!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory)) {
+            throw new RuntimeException('Cannot create branding directory.');
+        }
         foreach (['logo','favicon','background'] as $field) {
             if (isset($input['clear'.$field])) $theme[$field] = '';
-            if (($files[$field]['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+            if (isset($files[$field])) {
+                if (!$files[$field] instanceof UploadedFile) {
+                    throw new InvalidArgumentException('Invalid upload.');
+                }
                 $theme[$field] = self::image($files[$field]);
             }
         }

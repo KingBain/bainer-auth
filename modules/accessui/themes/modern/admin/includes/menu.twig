@@ -10,7 +10,7 @@
         {%- endfor %}
 
         <li class="pure-menu-item{% if frontpage_section == 'branding' %} pure-menu-selected{% endif %}">
-          <a class="pure-menu-link" href="/admin/branding"{% if frontpage_section == 'branding' %} aria-current="page"{% endif %}>{{ currentLanguage == 'fr' ? 'Identité visuelle' : 'Branding & Themes' }}</a></li>
+          <a class="pure-menu-link" href="{{ accessEditor }}"{% if frontpage_section == 'branding' %} aria-current="page"{% endif %}>{{ currentLanguage == 'fr' ? 'Identité visuelle' : 'Branding & Themes' }}</a></li>
       </ul>
     </div>
   </div>
