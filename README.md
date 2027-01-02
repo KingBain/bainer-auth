@@ -63,9 +63,13 @@ Use [OIDC clients](https://auth.bainer.ca/module.php/oidc/admin/clients) to regi
 
 ## Maintaining the fork
 
-For an upgrade, compare the new upstream release with the pinned commit, refresh `ssP/` and update the recorded version and commit here. Compare the upstream Composer changes with the gateway manifest and lockfile. Retain upstream licenses.
+Treat `ssP/` as a read-only copy of a complete upstream release. Renovate skips this tree. Maintain production dependencies in the root Composer files, custom behavior in `modules/`, `overlay/` and `webroot/`, and gateway checks in `tests/`.
 
-The previous workflow's Composer audit, smoke tests and browser contrast check are paused along with packaging. Run the smoke test only against a disposable, assembled installation. Verify login, logout, MariaDB migrations and consent before deploying a future package.
+The SSP integrity workflow compares the entire Git tree, including dotfiles, modes and symbolic links, with the pinned upstream tree. Run `bash .github/scripts/check-ssp.sh` locally after staging changes. During assembly, the same check verifies original files in the temporary gateway against upstream and both Composer files against the root copies. The gateway may add files. Upstream PHPUnit and coverage run separately in a disposable copy using the upstream lockfile.
+
+For an upgrade, fetch and verify the intended upstream release. Replace the entire `ssP/` directory, including hidden files, from that release. Obtain the new tree ID with `git rev-parse '<verified-upstream-commit>^{tree}'` in the upstream checkout. Update the version, commit and tree pin in `.github/scripts/check-ssp.sh` and the source reference above. Review root dependencies separately, then run both the SSP and gateway checks. Retain upstream licenses.
+
+Packaging remains paused. The gateway build runs the smoke test against a disposable, assembled installation. Verify login, logout, MariaDB migrations and consent before deploying a future package.
 
 ## Restoring native module URLs
 

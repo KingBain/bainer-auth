@@ -14,8 +14,10 @@ results = []
 skipped = 0
 
 for filename, details in report["files"].items():
-    # PHPCS runs inside ssP/ and may also scan Composer-installed modules.
-    path = (root / "ssP" / filename).resolve()
+    # Map the temporary SSP checkout back to its tracked source paths.
+    path = (temp / "ssP" / filename).resolve()
+    if path.is_relative_to(temp / "ssP"):
+        path = root / "ssP" / path.relative_to(temp / "ssP")
     if not path.is_relative_to(root) or path.relative_to(root).as_posix() not in tracked:
         skipped += len(details["messages"])
         continue

@@ -56,7 +56,7 @@ jobs:
           site="$RUNNER_TEMP/site"
           app="$site/app"
           cp -a overlay/. "$app/"
-          cmp ssP/src/SimpleSAML/Module.php "$app/src/SimpleSAML/Module.php"
+          bash .github/scripts/check-ssp.sh "$app"
           mkdir -p "$app"/var/{cache,log,sessions,oidc}
           cp -a webroot/. "$site/"
           mv "$app/public/assets" "$site/assets"

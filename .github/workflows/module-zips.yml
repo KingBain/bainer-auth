@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'modules/**'
+      - 'ssP/**'
       - '.github/workflows/module-zips.yml'
       - 'composer.*'
   workflow_dispatch:
@@ -25,18 +26,21 @@ jobs:
           coverage: none
       - name: Prepare unpatched SSP with locked dependencies
         run: |
-          cp composer.json composer.lock ssP/
-          composer install -d ssP --no-dev --prefer-dist --no-interaction --no-progress
+          app="$RUNNER_TEMP/module-test"
+          cp -a ssP "$app"
+          cp composer.json composer.lock "$app/"
+          composer install -d "$app" --no-dev --prefer-dist --no-interaction --no-progress
       - name: Check each extracted package independently
         run: |
+          app="$RUNNER_TEMP/module-test"
           mkdir dist
           for module in accessui sociallogin; do
             composer validate --strict --no-check-lock "modules/$module/composer.json"
             (cd modules && zip -qr "../dist/$module.zip" "$module" -x '*/vendor/*' '*/.git/*')
-            unzip -q "dist/$module.zip" -d ssP/modules
-            find "ssP/modules/$module" -name '*.php' -print0 | xargs -0 -n1 php -l
-            php "ssP/modules/$module/tests/run.php"
-            mv "ssP/modules/$module" "$RUNNER_TEMP/$module"
+            unzip -q "dist/$module.zip" -d "$app/modules"
+            find "$app/modules/$module" -name '*.php' -print0 | xargs -0 -n1 php -l
+            php "$app/modules/$module/tests/run.php"
+            mv "$app/modules/$module" "$RUNNER_TEMP/$module"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
