@@ -89,20 +89,23 @@ jobs:
 
       # Only add test tooling after the production-only smoke test. Preserve
       # the gateway's runtime packages, including any changes from this PR.
-      - name: Add locked SSP test tools to the temporary gateway
+      - name: Add compatible SSP test tools to the temporary gateway
         working-directory: ${{ runner.temp }}/site/app
         run: |
           jq --slurpfile ssp "$GITHUB_WORKSPACE/ssP/composer.json" '
+            .["require-dev"] = $ssp[0]["require-dev"] |
             .["autoload-dev"] = $ssp[0]["autoload-dev"]
           ' composer.json > test.json
-          jq --slurpfile ssp "$GITHUB_WORKSPACE/ssP/composer.lock" '
-            (.packages + .["packages-dev"] | map(.name)) as $installed |
-            .["packages-dev"] += [
-              $ssp[0]["packages-dev"][] | select(.name as $name | $installed | index($name) == null)
-            ]
-          ' composer.lock > test.lock
           mv test.json composer.json
-          mv test.lock composer.lock
+          # Resolve only the test dependencies, since the upstream dev lock
+          # may conflict with newer versions in the gateway runtime.
+          mapfile -t tools < <(jq -r '.["require-dev"] | keys[] | select(contains("/"))' composer.json)
+          test "${#tools[@]}" -gt 0
+          composer update "${tools[@]}" --no-install --no-interaction --no-progress --no-scripts --no-audit
+          jq -e --slurpfile root "$GITHUB_WORKSPACE/composer.lock" '
+            def runtime: .packages | map({name, version, ref: .source.reference}) | sort_by(.name);
+            runtime == ($root[0] | runtime)
+          ' composer.lock
           composer install --prefer-dist --no-interaction --no-progress --no-scripts
           composer check-platform-reqs
           sudo install -d -o "$(id -u)" -g "$(id -g)" /var/cache/simplesamlphp
