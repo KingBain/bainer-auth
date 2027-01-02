@@ -110,10 +110,6 @@ jobs:
           composer check-platform-reqs
           sudo install -d -o "$(id -u)" -g "$(id -g)" /var/cache/simplesamlphp
 
-      - name: Apply gateway route, SQLite and XML test fixtures
-        working-directory: ${{ runner.temp }}/site/app
-        run: git apply --verbose "$GITHUB_WORKSPACE/.github/gateway-tests.patch"
-
       - name: Run full PHPUnit suite on the patched gateway
         working-directory: ${{ runner.temp }}/site/app
         run: vendor/bin/phpunit --no-coverage --fail-on-empty-test-suite --log-junit "$RUNNER_TEMP/gateway-junit.xml"
