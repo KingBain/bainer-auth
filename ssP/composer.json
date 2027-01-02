@@ -76,7 +76,7 @@
         "simplesamlphp/saml2-legacy": "~4.21",
         "simplesamlphp/simplesamlphp-assets-base": "~2.6.0",
         "simplesamlphp/xml-common": "~2.8",
-        "simplesamlphp/xml-security": "~2.3",
+        "simplesamlphp/xml-security": "~3.0",
         "symfony/cache": "~7.4",
         "symfony/config": "~7.4",
         "symfony/console": "~7.4",
