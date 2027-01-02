@@ -4,7 +4,7 @@ OpenID Connect provider for **https://auth.bainer.ca** on WHC shared hosting. Th
 
 ## Source layout
 
-**WHC packaging is paused.** This checkout contains source code. Do not upload it to a web root. The previous packaging script and GitHub Actions workflow remain in [Git history](https://github.com/KingBain/bainer-auth/tree/9ae4943). There is no replacement build yet.
+For a cPanel installation, download [the WHC distribution](#build-the-whc-distribution). Keep the source checkout outside the web root.
 
 - `ssP/` holds the complete [SimpleSAMLphp v2.5.6 source](https://github.com/simplesamlphp/simplesamlphp/tree/fb4e0f9d5c7f303c4a9e24cd2af04c9545b50459) at commit `fb4e0f9d5c7f303c4a9e24cd2af04c9545b50459`. It is tracked directly in Git. Its nested workflows are upstream reference files.
 - `modules/` holds our accessui and sociallogin modules. Their runtime destination is the application's modules directory alongside the built-in modules.
@@ -23,9 +23,13 @@ The [module workflow](.github/workflows/module-zips.yml) tests each extracted ar
 
 For the gateway, stage both module directories with the matching overlay and webroot. The gateway keeps its existing private branding directory and redirects old editor and media links. The native editor URL is `/module.php/accessui/branding`. Site artwork and custom styles remain in the overlay.
 
-## Previous WHC packages
+## Build the WHC distribution
 
-The installation and administration notes below apply to existing WHC packages. The old `app-whc-public.zip` included the runtime and dependencies. The old `app-source-public.zip` contained packaging sources only.
+Each push to `main` builds the installation ZIP. To rebuild manually, open [Build WHC distribution](https://github.com/KingBain/bainer-auth/actions/workflows/distribution.yml), choose **Run workflow**, select the branch and run it. For a live installation, use a commit whose PR checks passed.
+
+Download **bainer-auth-whc.zip** from the successful run summary within 30 days. Compare its SHA-256 with the summary if needed. Upload the ZIP directly to cPanel. It contains the gateway, locked production dependencies, assets, Apache rules and an example settings file. The workflow never deploys to the host. For a running site, follow [the upgrade procedure](#upgrading-an-existing-whc-installation).
+
+To reproduce locally in a clean checkout with PHP 8.4, the host extensions listed below plus PDO SQLite, Composer 2, Git, zip and unzip, run `bash .github/scripts/build-distribution.sh`. The output is `dist/bainer-auth-whc.zip`.
 
 ## WHC installation
 
@@ -69,7 +73,7 @@ The SSP integrity workflow compares the entire Git tree, including dotfiles, mod
 
 For an upgrade, fetch and verify the intended upstream release. Replace the entire `ssP/` directory, including hidden files, from that release. Obtain the new tree ID with `git rev-parse '<verified-upstream-commit>^{tree}'` in the upstream checkout. Update the version, commit and tree pin in `.github/scripts/check-ssp.sh` and the source reference above. Review root dependencies separately, then run both the SSP and gateway checks. Retain upstream licenses.
 
-Packaging remains paused. The gateway build runs the smoke test against a disposable, assembled installation. Verify login, logout, MariaDB migrations and consent before deploying a future package.
+The distribution workflow tests a fresh extraction with SQLite. Verify login, logout, MariaDB migrations and consent on the host before switching traffic.
 
 ## Restoring native module URLs
 
