@@ -1663,16 +1663,16 @@
         },
         {
             "name": "simplesamlphp/xml-security",
-            "version": "v2.3.2",
+            "version": "v2.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/simplesamlphp/xml-security.git",
-                "reference": "f32d5868220393663366d755763f4b3fd1853006"
+                "reference": "035d24948f385a5f010c69def66dc143c2609536"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/simplesamlphp/xml-security/zipball/f32d5868220393663366d755763f4b3fd1853006",
-                "reference": "f32d5868220393663366d755763f4b3fd1853006",
+                "url": "https://api.github.com/repos/simplesamlphp/xml-security/zipball/035d24948f385a5f010c69def66dc143c2609536",
+                "reference": "035d24948f385a5f010c69def66dc143c2609536",
                 "shasum": ""
             },
             "require": {
@@ -1726,9 +1726,10 @@
             ],
             "support": {
                 "issues": "https://github.com/simplesamlphp/xml-security/issues",
-                "source": "https://github.com/simplesamlphp/xml-security/tree/v2.3.2"
+                "source": "https://github.com/simplesamlphp/xml-security/tree/v2.3.3"
             },
-            "time": "2026-11-21T19:32:48+00:00"
+            "time": "2026-12-23T11:28:51+00:00",
+            "published-time": "2026-12-23T11:29:12+00:00"
         },
         {
             "name": "simplesamlphp/xml-soap",
