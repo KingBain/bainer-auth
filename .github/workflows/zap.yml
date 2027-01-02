@@ -88,7 +88,7 @@ jobs:
           sudo a2enmod mpm_prefork php8.4 rewrite ssl headers
           sudo a2dissite 000-default
           site="$RUNNER_TEMP/site"
-          sed -i 's/auth\.bainer\.ca/127.0.0.1/g' "$site"/app/config/{config,module_oidc}.php "$site/.htaccess"
+          sed -i 's/auth\.bainer\.ca/127.0.0.1/g' "$site"/app/config/{config,module_oidc,authsources}.php "$site/.htaccess"
           sudo setfacl -m u:www-data:--x "$RUNNER_TEMP" /home/runner /home/runner/work
           sudo chown -R www-data:www-data "$site/private" "$site/app/var"
           sudo openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 \

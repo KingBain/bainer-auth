@@ -23,7 +23,7 @@ foreach (['google', 'microsoft'] as $id) {
     $source = Source::getById($id);
     $url = $source->getProvider($source->getConfig())->getAuthorizationUrl();
     parse_str(parse_url($url, PHP_URL_QUERY), $query);
-    if ($query['redirect_uri'] !== 'https://auth.bainer.ca/module.php/authoauth2/linkback'
+    if ($query['redirect_uri'] !== 'https://auth.bainer.ca/authoauth2/linkback'
         || $query['code_challenge_method'] !== 'S256') throw new RuntimeException('Bad authorization request.');
     $map = new ReflectionMethod($source, 'convertResourceOwnerAttributes');
     if ($map->invoke($source, ['sub'=>'123','email'=>'test@example.org'], '') !== ['uid'=>["$id:123"]]) {

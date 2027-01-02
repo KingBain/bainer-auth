@@ -51,7 +51,7 @@ The installation and administration notes below apply to existing WHC packages. 
 
 Register this same upstream callback for each enabled web provider.
 
-    https://auth.bainer.ca/module.php/authoauth2/linkback
+    https://auth.bainer.ca/authoauth2/linkback
 
 - [Google Auth Platform](https://console.cloud.google.com/auth/clients) — Web application, client ID and secret. Configure the consent screen and test users as applicable.
 - [Microsoft Entra](https://entra.microsoft.com/) — Web redirect, client ID and client secret **value**. Select the audience for personal Microsoft accounts and organizational accounts for the common endpoint.
@@ -69,7 +69,7 @@ The previous workflow's Composer audit, smoke tests and browser contrast check a
 
 ## Restoring native module URLs
 
-Before switching from short URLs, register `https://auth.bainer.ca/module.php/authoauth2/linkback` with Google and Microsoft, and any other enabled provider. Keep the previous callback registered during the transition. Deploy a fresh copy of upstream `app/src/SimpleSAML/Module.php` together with both public PHP files and the new root rewrite rules. Clear stale application caches. Refresh OIDC clients from [discovery](https://auth.bainer.ca/.well-known/openid-configuration) and check sign-in with each provider before retiring the old callback. The issuer and registered application return URLs are unchanged.
+Keep the registered callback `https://auth.bainer.ca/authoauth2/linkback`. The gateway sets `redirectUri` explicitly for all providers. Apache routes that request internally to `module.php/authoauth2/linkback` without a browser redirect. Deploy a fresh copy of upstream `app/src/SimpleSAML/Module.php` together with both public PHP files and the new root rewrite rules. Clear stale application caches. Refresh OIDC clients from [discovery](https://auth.bainer.ca/.well-known/openid-configuration) and check sign-in with each provider after deployment. The issuer and registered application return URLs are unchanged.
 
 ## Upgrading an existing WHC installation
 
@@ -82,7 +82,7 @@ This is a breaking deployment. Stage in a fresh document root. Do not unzip over
 1. Back up the old site and database outside the document root. Verify both new blocked.txt probes before copying credentials.
 2. Copy the contents of the existing `bainer-private/` into `private/` including ready, keys, admin.hash, salt, settings and any Apple key. Keep the new deny file and 0700 directory permissions. Do not copy the old application, sessions or caches. Users will sign in again.
 3. Update the cron path to `app/modules/cron/bin/cron.php`. Enable GD for PNG/JPEG uploads. Keep any host-specific PHP handler directives.
-4. Change the provider callbacks to **https://auth.bainer.ca/module.php/authoauth2/linkback**. Use the module.php segment in bookmarks and pinned API URLs. Refresh clients from [discovery](https://auth.bainer.ca/.well-known/openid-configuration). The issuer and game return URL stay unchanged.
+4. Verify that the provider callbacks use **https://auth.bainer.ca/authoauth2/linkback**. Use the module.php segment in bookmarks and pinned API URLs. Refresh clients from [discovery](https://auth.bainer.ca/.well-known/openid-configuration). The issuer and game return URL stay unchanged.
 5. Switch roots, verify both probes and the discovery endpoints, and test admin, sign-in, language switching and logout. To roll back, restore the old root, database, callbacks and cron job together.
 
 The public `index.php` serves the branded welcome page. The public `module.php` runs the same access checks and delegates to the protected SSP dispatcher. Apache accepts the previous short paths as internal aliases. Keep the module allowlist in `webroot/.htaccess` in sync with the published modules.
