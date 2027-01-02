@@ -1,4 +1,16 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:best-practices"]
+  "extends": ["config:best-practices"],
+  "packageRules": [
+    {
+      "matchManagers": ["composer"],
+      "matchPackageNames": ["simplesamlphp/*"],
+      "groupName": "SimpleSAMLphp dependencies",
+      "separateMajorMinor": true
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
 }
