@@ -2,8 +2,7 @@ name: PHPUnit
 
 on:
   workflow_dispatch:
-  pull_request:
-    branches: [main]
+  workflow_call:
   push:
     branches: [main]
   schedule:
