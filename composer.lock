@@ -3437,16 +3437,16 @@
         },
         {
             "name": "simplesamlphp/saml2-legacy",
-            "version": "v4.21.9",
+            "version": "v4.21.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/simplesamlphp/saml2-legacy.git",
-                "reference": "98ab2a567ff05b24f946a7a69cee0ce4f88ea345"
+                "reference": "2901a99ce01b1e5db71c9ffe7d3a2499f856005f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/simplesamlphp/saml2-legacy/zipball/98ab2a567ff05b24f946a7a69cee0ce4f88ea345",
-                "reference": "98ab2a567ff05b24f946a7a69cee0ce4f88ea345",
+                "url": "https://api.github.com/repos/simplesamlphp/saml2-legacy/zipball/2901a99ce01b1e5db71c9ffe7d3a2499f856005f",
+                "reference": "2901a99ce01b1e5db71c9ffe7d3a2499f856005f",
                 "shasum": ""
             },
             "require": {
@@ -3486,10 +3486,9 @@
             ],
             "description": "SAML2 PHP library from SimpleSAMLphp",
             "support": {
-                "source": "https://github.com/simplesamlphp/saml2-legacy/tree/v4.21.9"
+                "source": "https://github.com/simplesamlphp/saml2-legacy/tree/v4.21.4"
             },
-            "time": "2026-12-30T19:56:24+00:00",
-            "published-time": "2026-12-30T20:32:37+00:00"
+            "time": "2026-12-11T23:41:44+00:00"
         },
         {
             "name": "simplesamlphp/simplesamlphp-assets-base",
