@@ -46,17 +46,17 @@ jobs:
           app="$site/app"
           cp -a modules/. "$app/modules/"
 
-      - name: Test standalone modules before patching SSP routes
+      - name: Test standalone modules
         run: |
           php "$RUNNER_TEMP/site/app/modules/accessui/tests/run.php"
           php "$RUNNER_TEMP/site/app/modules/sociallogin/tests/run.php"
 
-      - name: Apply gateway configuration and route patch
+      - name: Apply gateway configuration
         run: |
           site="$RUNNER_TEMP/site"
           app="$site/app"
           cp -a overlay/. "$app/"
-          php patches/patch-routes.php "$app/src/SimpleSAML/Module.php"
+          cmp ssP/src/SimpleSAML/Module.php "$app/src/SimpleSAML/Module.php"
           mkdir -p "$app"/var/{cache,log,sessions,oidc}
           cp -a webroot/. "$site/"
           mv "$app/public/assets" "$site/assets"
@@ -68,13 +68,14 @@ jobs:
           done
           test -s "$site/.htaccess"
           test -s "$site/index.php"
+          test -s "$site/module.php"
           test -d "$site/assets/base/css"
           test -s "$app/modules/oidc/config/module_oidc.php.dist"
           test -s "$app/modules/authoauth2/src/ConfigTemplate.php"
 
-      - name: Lint gateway and patched SSP
+      - name: Lint gateway and SSP
         run: |
-          find modules overlay webroot patches tests settings.example.php \
+          find modules overlay webroot tests settings.example.php \
             "$RUNNER_TEMP/site/app/src" -name '*.php' -print0 | xargs -0 -n 50 php -l > /dev/null
 
       - name: Run offline gateway smoke test with SQLite

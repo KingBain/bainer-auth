@@ -27,7 +27,7 @@ jobs:
           status=0
           vendor/bin/phpcs --standard=phpcs.xml --extensions=php --report=json \
             --report-file="$RUNNER_TEMP/phpcs.json" \
-            src modules public tests ../modules ../overlay ../patches ../webroot ../settings.example.php || status=$?
+            src modules public tests ../modules ../overlay ../webroot ../settings.example.php || status=$?
           # Existing style violations are advisory. Fail for tool errors or empty runs.
           test "$status" -le 3
           jq -e '(.files | length) > 0 and (.totals.errors | type == "number")' "$RUNNER_TEMP/phpcs.json"

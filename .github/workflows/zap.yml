@@ -48,12 +48,12 @@ jobs:
           app="$site/app"
           cp -a modules/. "$app/modules/"
 
-      - name: Apply gateway configuration and route patch
+      - name: Apply gateway configuration
         run: |
           site="$RUNNER_TEMP/site"
           app="$site/app"
           cp -a overlay/. "$app/"
-          php patches/patch-routes.php "$app/src/SimpleSAML/Module.php"
+          cmp ssP/src/SimpleSAML/Module.php "$app/src/SimpleSAML/Module.php"
           mkdir -p "$app"/var/{cache,log,sessions,oidc}
           cp -a webroot/. "$site/"
           mv "$app/public/assets" "$site/assets"
@@ -65,6 +65,7 @@ jobs:
           done
           test -s "$site/.htaccess"
           test -s "$site/index.php"
+          test -s "$site/module.php"
           test -d "$site/assets/base/css"
           test -s "$app/modules/oidc/config/module_oidc.php.dist"
           test -s "$app/modules/authoauth2/src/ConfigTemplate.php"
@@ -123,14 +124,28 @@ jobs:
           trap 'rm -rf "$tmp"' EXIT
           cd "$tmp"
           curl -kfSs "$root/" > home
-          grep -q 'href="/accessui/media/' home
-          for path in robots.txt sitemap.xml; do
+          grep -q 'href="/module.php/accessui/media/' home
+          grep -q 'href="/module.php/admin/"' home
+          curl -kfSs "$root/module.php/accessui/assets/portal.css" -o native.css
+          curl -kfSs "$root/accessui/assets/portal.css" -o alias.css
+          test -s native.css
+          cmp native.css alias.css
+          curl -kfSs "$root/.well-known/openid-configuration" > discovery.json
+          python3 - <<'PY'
+          import json
+          with open("discovery.json") as f:
+              data = json.load(f)
+          assert data["issuer"] == "https://127.0.0.1"
+          for key in ("authorization_endpoint", "token_endpoint", "jwks_uri"):
+              assert data[key].startswith(data["issuer"] + "/module.php/oidc/"), data[key]
+          PY
+          for path in robots.txt sitemap.xml app/blocked.txt private/blocked.txt module.php/cron/; do
             test "$(curl -ksS -D headers -o /dev/null -w '%{http_code}' "$root/$path")" = 403
             grep -qi '^Content-Security-Policy:.*default-src' headers
             grep -qi '^Strict-Transport-Security:' headers
           done
-          login=$(curl -kfSsL -c cookies -D headers -o form -w '%{url_effective}' "$root/admin/")
-          [[ "$login" == "$root/core/loginuserpass?AuthState="* ]]
+          login=$(curl -kfSsL -c cookies -D headers -o form -w '%{url_effective}' "$root/module.php/admin/")
+          [[ "$login" == "$root/module.php/core/loginuserpass?AuthState="* ]]
           grep -qi "^Content-Security-Policy:.*form-action 'self'" headers
           grep -q 'name="password"' form
           # Without the initiating session SSP must reject or restart the flow.

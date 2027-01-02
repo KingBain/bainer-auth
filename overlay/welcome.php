@@ -18,8 +18,8 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUB
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title><?=h($t['name'])?></title>
-<link rel="stylesheet" href="/accessui/assets/access-v1.css">
-<link rel="stylesheet" href="/accessui/assets/portal.css">
+<link rel="stylesheet" href="/module.php/accessui/assets/access-v1.css">
+<link rel="stylesheet" href="/module.php/accessui/assets/portal.css">
 <?php if ($key==='velo514'): ?><link rel="stylesheet" href="/assets/velo514.css"><?php endif ?>
 <?php if ($t['css']): ?><link rel="stylesheet" href="<?=h($t['css'])?>"><?php endif ?>
 <?php if ($t['favicon']): ?><link rel="icon" href="<?=h($t['favicon'])?>"><?php endif ?>
@@ -39,5 +39,5 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUB
 <p><?=$fr?'Pour vous connecter, ouvrez votre application et sélectionnez « Se connecter ». Vous reviendrez ici pour choisir votre compte.':'Open your app and select “Sign in”. You’ll come back here to choose your account.'?></p>
 </div>
 <footer><span><?=$fr?'Service de connexion':'Sign-in service'?></span>
-<a href="/admin/">Administration ↗</a></footer>
+<a href="/module.php/admin/">Administration ↗</a></footer>
 </main></body></html>

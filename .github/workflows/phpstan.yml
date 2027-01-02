@@ -36,7 +36,7 @@ jobs:
           composer install --working-dir="$app" --no-dev --no-autoloader --no-scripts --no-interaction --prefer-dist --no-progress
           cp -a modules/. "$app/modules/"
           cp -a overlay/. "$app/"
-          cp -a patches webroot "$app/"
+          cp -a webroot "$app/"
           cp settings.example.php "$app/"
 
       - name: Analyse upstream and gateway PHP at level 5
@@ -46,7 +46,7 @@ jobs:
           printf 'parameters:\n    level: 5\n    scanDirectories:\n        - app/vendor\n    parallel:\n        maximumNumberOfProcesses: 1\n' > "$RUNNER_TEMP/scan.neon"
           status=0
           phpstan analyse -c "$RUNNER_TEMP/scan.neon" --no-progress --memory-limit=1G \
-            --error-format=json src modules config patches webroot public ./*.php \
+            --error-format=json src modules config webroot public ./*.php \
             > "$RUNNER_TEMP/phpstan.json" || status=$?
           cd "$RUNNER_TEMP"
           # Only normal file diagnostics are advisory. Surface configuration and internal failures.

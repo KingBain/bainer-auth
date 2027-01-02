@@ -34,8 +34,8 @@ jobs:
           composer install --working-dir="$app" --no-dev --no-scripts --no-interaction --prefer-dist --no-progress
           cp -a modules/. "$app/modules/"
           cp -a overlay/. "$app/"
-          cp -a patches webroot settings.example.php "$app/"
-          git ls-files -- 'modules/*.php' 'overlay/*.php' 'patches/*.php' 'webroot/*.php' settings.example.php |
+          cp -a webroot settings.example.php "$app/"
+          git ls-files -- 'modules/*.php' 'overlay/*.php' 'webroot/*.php' settings.example.php |
             sed 's|^overlay/||' | jq -R -s 'split("\n") | map(select(length > 0))' > "$RUNNER_TEMP/sources.json"
           cd "$app"
           jq --slurpfile paths "$RUNNER_TEMP/sources.json" '.["scan-files"] = $paths[0]' \

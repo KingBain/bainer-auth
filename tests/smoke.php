@@ -23,7 +23,7 @@ foreach (['google', 'microsoft'] as $id) {
     $source = Source::getById($id);
     $url = $source->getProvider($source->getConfig())->getAuthorizationUrl();
     parse_str(parse_url($url, PHP_URL_QUERY), $query);
-    if ($query['redirect_uri'] !== 'https://auth.bainer.ca/authoauth2/linkback'
+    if ($query['redirect_uri'] !== 'https://auth.bainer.ca/module.php/authoauth2/linkback'
         || $query['code_challenge_method'] !== 'S256') throw new RuntimeException('Bad authorization request.');
     $map = new ReflectionMethod($source, 'convertResourceOwnerAttributes');
     if ($map->invoke($source, ['sub'=>'123','email'=>'test@example.org'], '') !== ['uid'=>["$id:123"]]) {
@@ -101,7 +101,7 @@ $menu = new SimpleSAML\Module\admin\Controller\Menu();
 $menu->addOption('logout', '/logout-test', 'Log out');
 $menu->insert($editor);
 $editorHtml = $editor->getTwig()->render('branding.twig', $editor->data + $context);
-foreach (['gateway-brand', 'frontpage-menu', '/admin/test', '/logout-test', '/accessui/branding" aria-current="page"', 'id="settings"'] as $marker) {
+foreach (['gateway-brand', 'frontpage-menu', '/admin/test', '/logout-test', '/module.php/accessui/branding" aria-current="page"', 'id="settings"'] as $marker) {
     if (!str_contains($editorHtml, $marker)) throw new RuntimeException("Missing editor navigation: $marker");
 }
 echo "Offline smoke checks passed.\n";
