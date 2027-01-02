@@ -41,7 +41,7 @@ jobs:
           {
             echo "[Download bainer-auth-whc.zip]($DOWNLOAD)"
             echo
-            echo "Commit `$GITHUB_SHA`"
+            printf 'Commit `%s`\n' "$GITHUB_SHA"
             echo
-            echo "SHA-256 `$(sha256sum dist/bainer-auth-whc.zip | cut -d ' ' -f1)`"
+            printf 'SHA-256 `%s`\n' "$(sha256sum dist/bainer-auth-whc.zip | cut -d ' ' -f1)"
           } >> "$GITHUB_STEP_SUMMARY"
