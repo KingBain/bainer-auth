@@ -1,0 +1,47 @@
+name: Build WHC distribution
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/distribution.yml', '.github/scripts/build-distribution.sh']
+
+permissions:
+  contents: read
+
+jobs:
+  distribution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, curl, dom, gd, gmp, intl, mbstring, pdo_mysql, pdo_sqlite, soap, sodium, xml, zip
+          tools: composer:v2
+          coverage: none
+      - name: Build and verify installation ZIP
+        run: bash .github/scripts/build-distribution.sh
+      - name: Upload cPanel installation ZIP
+        id: package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          path: dist/bainer-auth-whc.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 30
+      - name: Show download and checksum
+        env:
+          DOWNLOAD: ${{ steps.package.outputs.artifact-url }}
+        run: |
+          {
+            echo "[Download bainer-auth-whc.zip]($DOWNLOAD)"
+            echo
+            echo "Commit `$GITHUB_SHA`"
+            echo
+            echo "SHA-256 `$(sha256sum dist/bainer-auth-whc.zip | cut -d ' ' -f1)`"
+          } >> "$GITHUB_STEP_SUMMARY"
