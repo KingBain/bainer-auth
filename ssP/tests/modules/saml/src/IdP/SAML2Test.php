@@ -382,7 +382,7 @@ EOT;
             [
                 'Binding' => 'urn:oasis:names:tc:SAML:2.0:bindings:SOAP',
                 'index' => 0,
-                'Location' => 'http://localhost/simplesaml/module.php/saml/idp/artifactResolutionService',
+                'Location' => 'http://localhost/simplesaml/' . GATEWAY_TEST_MODULE_PREFIX . 'saml/idp/artifactResolutionService',
             ],
             $hostedMd['ArtifactResolutionService'][0],
         );
@@ -400,7 +400,7 @@ EOT;
         $this->assertEquals(
             [
                 'Binding' => 'urn:oasis:names:tc:SAML:2.0:profiles:holder-of-key:SSO:browser',
-                'Location' => 'http://localhost/simplesaml/module.php/saml/idp/singleSignOnService',
+                'Location' => 'http://localhost/simplesaml/' . GATEWAY_TEST_MODULE_PREFIX . 'saml/idp/singleSignOnService',
                 'hoksso:ProtocolBinding' => 'urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect',
             ],
             $hostedMd['SingleSignOnService'][0],
@@ -434,7 +434,7 @@ EOT;
             [
                 'Binding' => 'urn:oasis:names:tc:SAML:2.0:bindings:SOAP',
                 'index' => 0,
-                'Location' => 'http://localhost/simplesaml/module.php/saml/idp/singleSignOnService',
+                'Location' => 'http://localhost/simplesaml/' . GATEWAY_TEST_MODULE_PREFIX . 'saml/idp/singleSignOnService',
             ],
             $hostedMd['SingleSignOnService'][1],
         );

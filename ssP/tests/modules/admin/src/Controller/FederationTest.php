@@ -64,6 +64,9 @@ class FederationTest extends TestCase
 
         $this->config = Configuration::loadFromArray(
             [
+                // The OIDC federation hook requires an isolated database.
+                'database.dsn' => 'sqlite::memory:',
+                'database.persistent' => false,
                 'module.enable' => ['adfs' => true, 'admin' => true],
                 'enable.saml20-idp' => true,
                 'enable.adfs-idp' => true,
@@ -87,7 +90,6 @@ class FederationTest extends TestCase
                     'admin' => ['core:AdminPassword'],
                 ],
                 '[ARRAY]',
-                'simplesaml',
             ),
             'authsources.php',
             'simplesaml',

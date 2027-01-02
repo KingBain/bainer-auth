@@ -77,7 +77,7 @@ class IndexTest extends TestCase
         ]);
         $this->assertEquals('303', $resp['code']);
         $this->assertEquals(
-            'http://example.org/simplesaml/module.php/core/welcome',
+            'http://example.org/simplesaml/' . GATEWAY_TEST_MODULE_PREFIX . 'core/welcome',
             $resp['headers']['Location'],
         );
 
@@ -90,7 +90,7 @@ class IndexTest extends TestCase
         ]);
         $this->assertEquals('303', $resp['code']);
         $this->assertEquals(
-            'https://example.org/module.php/core/welcome',
+            'https://example.org/' . GATEWAY_TEST_MODULE_PREFIX . 'core/welcome',
             $resp['headers']['Location'],
         );
 
@@ -103,7 +103,7 @@ class IndexTest extends TestCase
         ]);
         $this->assertEquals('303', $resp['code']);
         $this->assertEquals(
-            'http://' . self::$server_addr . '/simplesaml/module.php/core/welcome',
+            'http://' . self::$server_addr . '/simplesaml/' . GATEWAY_TEST_MODULE_PREFIX . 'core/welcome',
             $resp['headers']['Location'],
         );
     }

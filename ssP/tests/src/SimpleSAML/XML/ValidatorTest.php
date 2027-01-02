@@ -33,12 +33,12 @@ class ValidatorTest extends SigningTestCase
      */
     public function testGetX509Certificate(): void
     {
-        $doc = DOMDocumentFactory::fromString('<node>value</node>');
+        $doc = DOMDocumentFactory::fromString('<parent><node>value</node></parent>');
 
         /** @psalm-var \DOMElement $node */
         $node = $doc->getElementsByTagName('node')->item(0);
 
-        $signature_parent = $doc->appendChild(new DOMElement('signature_parent'));
+        $signature_parent = $doc->documentElement->appendChild(new DOMElement('signature_parent'));
 
         $signer = new Signer([]);
         $signer->loadPrivateKey($this->good_private_key_file, null, true);
@@ -60,12 +60,12 @@ class ValidatorTest extends SigningTestCase
      */
     public function testIsNodeValidatedSuccess(): void
     {
-        $doc = DOMDocumentFactory::fromString('<node>value</node>');
+        $doc = DOMDocumentFactory::fromString('<parent><node>value</node></parent>');
 
         /** @psalm-var \DOMElement $node */
         $node = $doc->getElementsByTagName('node')->item(0);
 
-        $signature_parent = $doc->appendChild(new DOMElement('signature_parent'));
+        $signature_parent = $doc->documentElement->appendChild(new DOMElement('signature_parent'));
 
         $signer = new Signer([]);
         $signer->loadPrivateKey($this->good_private_key_file, null, true);
@@ -95,7 +95,7 @@ class ValidatorTest extends SigningTestCase
         /** @psalm-var \DOMElement $node2 */
         $node2 = $doc->getElementsByTagName('node2')->item(0);
 
-        $signature_parent = $doc->appendChild(new DOMElement('signature_parent'));
+        $signature_parent = $doc->documentElement->appendChild(new DOMElement('signature_parent'));
 
         $signer = new Signer([]);
         $signer->loadPrivateKey($this->good_private_key_file, null, true);

@@ -92,8 +92,8 @@ class CronTest extends TestCase
 
         $this->assertTrue($response->isSuccessful());
         $expect = [
-            'exec_href' => 'http://localhost/simplesaml/module.php/cron/run/daily/verysecret',
-            'href' => 'http://localhost/simplesaml/module.php/cron/run/daily/verysecret/xhtml',
+            'exec_href' => 'http://localhost/simplesaml/' . GATEWAY_TEST_MODULE_PREFIX . 'cron/run/daily/verysecret',
+            'href' => 'http://localhost/simplesaml/' . GATEWAY_TEST_MODULE_PREFIX . 'cron/run/daily/verysecret/xhtml',
             'tag' => 'daily',
             'int' => '02 0 * * *',
         ];

@@ -1,4 +1,4 @@
-name: Gateway build
+name: PR build and test
 
 on:
   pull_request:
@@ -13,10 +13,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Build and test gateway
+  upstream:
+    uses: ./.github/workflows/phpunit.yml
+
+  gateway:
+    name: Test assembled gateway
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -83,3 +86,51 @@ jobs:
           # Some initialization failures exit with status zero and a message.
           php tests/smoke.php "$RUNNER_TEMP/site/app" | tee "$RUNNER_TEMP/smoke.log"
           grep -Fxq 'Offline smoke checks passed.' "$RUNNER_TEMP/smoke.log"
+
+      # Only add test tooling after the production-only smoke test. Preserve
+      # the gateway's runtime packages, including any changes from this PR.
+      - name: Add compatible SSP test tools to the temporary gateway
+        working-directory: ${{ runner.temp }}/site/app
+        run: |
+          jq --slurpfile ssp "$GITHUB_WORKSPACE/ssP/composer.json" '
+            .["require-dev"] = $ssp[0]["require-dev"] |
+            .["autoload-dev"] = $ssp[0]["autoload-dev"]
+          ' composer.json > test.json
+          mv test.json composer.json
+          # Resolve only the test dependencies, since the upstream dev lock
+          # may conflict with newer versions in the gateway runtime.
+          mapfile -t tools < <(jq -r '.["require-dev"] | keys[] | select(contains("/"))' composer.json)
+          test "${#tools[@]}" -gt 0
+          composer update "${tools[@]}" --no-install --no-interaction --no-progress --no-scripts --no-audit
+          jq -e --slurpfile root "$GITHUB_WORKSPACE/composer.lock" '
+            def runtime: .packages | map({name, version, ref: .source.reference}) | sort_by(.name);
+            runtime == ($root[0] | runtime)
+          ' composer.lock
+          composer install --prefer-dist --no-interaction --no-progress --no-scripts
+          composer check-platform-reqs
+          sudo install -d -o "$(id -u)" -g "$(id -g)" /var/cache/simplesamlphp
+
+      - name: Run full PHPUnit suite on the patched gateway
+        env:
+          GATEWAY_TEST: "1"
+        working-directory: ${{ runner.temp }}/site/app
+        run: vendor/bin/phpunit --no-coverage --fail-on-empty-test-suite --log-junit "$RUNNER_TEMP/gateway-junit.xml"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: success() || failure()
+        with:
+          name: gateway-phpunit
+          path: ${{ runner.temp }}/gateway-junit.xml
+          retention-days: 14
+          if-no-files-found: warn
+
+  build:
+    name: Build and test gateway
+    needs: [upstream, gateway]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require both test runs to pass
+        run: |
+          test "${{ needs.upstream.result }}" = success
+          test "${{ needs.gateway.result }}" = success

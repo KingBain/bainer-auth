@@ -172,13 +172,13 @@ class SPTest extends ClearStateTestCase
         $xml = $ar->toSignedXML();
 
         /** @var \DOMAttr[] $q */
-        $q = Utils::xpQuery($xml, '/samlp:AuthnRequest/@Destination');
+        $q = Utils::xpQuery($xml, '/saml_protocol:AuthnRequest/@Destination');
         $this->assertEquals(
             $this->idpConfigArray['SingleSignOnService'][0]['Location'],
             $q[0]->value,
         );
 
-        $q = Utils::xpQuery($xml, '/samlp:AuthnRequest/saml:Issuer');
+        $q = Utils::xpQuery($xml, '/saml_protocol:AuthnRequest/saml_assertion:Issuer');
         $this->assertEquals(
             'urn:x-simplesamlphp:example-sp',
             $q[0]->textContent,
@@ -205,13 +205,13 @@ class SPTest extends ClearStateTestCase
         $xml = $ar->toSignedXML();
 
         /** @var \DOMAttr[] $q */
-        $q = Utils::xpQuery($xml, '/samlp:AuthnRequest/saml:Subject/saml:NameID/@Format');
+        $q = Utils::xpQuery($xml, '/saml_protocol:AuthnRequest/saml_assertion:Subject/saml_assertion:NameID/@Format');
         $this->assertEquals(
             $state['saml:NameID']['Format'],
             $q[0]->value,
         );
 
-        $q = Utils::xpQuery($xml, '/samlp:AuthnRequest/saml:Subject/saml:NameID');
+        $q = Utils::xpQuery($xml, '/saml_protocol:AuthnRequest/saml_assertion:Subject/saml_assertion:NameID');
         $this->assertEquals(
             $state['saml:NameID']['Value'],
             $q[0]->textContent,
@@ -246,10 +246,10 @@ class SPTest extends ClearStateTestCase
         $xml = $ar->toSignedXML();
 
         /** @var \DOMAttr[] $q */
-        $q = Utils::xpQuery($xml, '/samlp:AuthnRequest/saml:Subject/saml:NameID/@' . $xmlAttribute);
+        $q = Utils::xpQuery($xml, '/saml_protocol:AuthnRequest/saml_assertion:Subject/saml_assertion:NameID/@' . $xmlAttribute);
         $this->assertEquals($value, $q[0]->value);
 
-        $q = Utils::xpQuery($xml, '/samlp:AuthnRequest/saml:Subject/saml:NameID');
+        $q = Utils::xpQuery($xml, '/saml_protocol:AuthnRequest/saml_assertion:Subject/saml_assertion:NameID');
         $this->assertEquals('user@example.org', $q[0]->textContent);
     }
 
@@ -310,7 +310,7 @@ class SPTest extends ClearStateTestCase
 
         $xml = $ar->toSignedXML();
 
-        $q = Utils::xpQuery($xml, '/samlp:AuthnRequest/samlp:RequestedAuthnContext/saml:AuthnContextClassRef');
+        $q = Utils::xpQuery($xml, '/saml_protocol:AuthnRequest/saml_protocol:RequestedAuthnContext/saml_assertion:AuthnContextClassRef');
         $this->assertEquals(
             $state['saml:AuthnContextClassRef'],
             $q[0]->textContent,
@@ -338,7 +338,7 @@ class SPTest extends ClearStateTestCase
         $xml = $ar->toSignedXML();
 
         /** @var \DOMAttr[] $q */
-        $q = Utils::xpQuery($xml, '/samlp:AuthnRequest/@ForceAuthn');
+        $q = Utils::xpQuery($xml, '/saml_protocol:AuthnRequest/@ForceAuthn');
         $this->assertEquals(
             $state['ForceAuthn'] ? 'true' : 'false',
             $q[0]->value,
@@ -424,7 +424,7 @@ class SPTest extends ClearStateTestCase
             $xml = $ar->toSignedXML();
 
             /** @var \DOMAttr[] $q */
-            $q = Utils::xpQuery($xml, '/samlp:AuthnRequest/@Destination');
+            $q = Utils::xpQuery($xml, '/saml_protocol:AuthnRequest/@Destination');
             $this->assertEquals(
                 'https://saml.idp/sso/',
                 $q[0]->value,
@@ -463,7 +463,7 @@ class SPTest extends ClearStateTestCase
             $xml = $ar->toSignedXML();
 
             /** @var \DOMAttr[] $q */
-            $q = Utils::xpQuery($xml, '/samlp:AuthnRequest/@Destination');
+            $q = Utils::xpQuery($xml, '/saml_protocol:AuthnRequest/@Destination');
             $this->assertEquals(
                 'https://saml.idp/sso/',
                 $q[0]->value,
@@ -527,7 +527,7 @@ class SPTest extends ClearStateTestCase
         $this->assertIsArray($md['AssertionConsumerService']);
         foreach ($md['AssertionConsumerService'] as $acs) {
             $this->assertEquals(
-                'http://localhost/simplesaml/module.php/saml/sp/saml2-acs.php/' . $spId,
+                'http://localhost/simplesaml/' . GATEWAY_TEST_MODULE_PREFIX . 'saml/sp/saml2-acs.php/' . $spId,
                 $acs['Location'],
             );
             $this->assertStringStartsWith('urn:oasis:names:tc:SAML:2.0:bindings', $acs['Binding']);
@@ -1457,7 +1457,7 @@ class SPTest extends ClearStateTestCase
         $this->assertIsArray($hok);
         $this->assertEquals('urn:oasis:names:tc:SAML:2.0:profiles:holder-of-key:SSO:browser', $hok['Binding']);
         $this->assertEquals(
-            'http://localhost/simplesaml/module.php/saml/sp/saml2-acs.php/' . $spId,
+            'http://localhost/simplesaml/' . GATEWAY_TEST_MODULE_PREFIX . 'saml/sp/saml2-acs.php/' . $spId,
             $hok['Location'],
         );
         $this->assertEquals(2, $hok['index']);
@@ -1612,11 +1612,11 @@ class SPTest extends ClearStateTestCase
 
         $xml = $lr->toSignedXML();
 
-        $q = Utils::xpQuery($xml, '/samlp:LogoutRequest/saml:NameID');
+        $q = Utils::xpQuery($xml, '/saml_protocol:LogoutRequest/saml_assertion:NameID');
         $this->assertCount(1, $q);
         $this->assertEquals('someone@example.com', $q[0]->nodeValue);
 
-        $q = Utils::xpQuery($xml, '/samlp:LogoutRequest/samlp:Extensions');
+        $q = Utils::xpQuery($xml, '/saml_protocol:LogoutRequest/saml_protocol:Extensions');
         $this->assertCount(1, $q);
         $this->assertCount(1, $q[0]->childNodes);
         $this->assertEquals('MyLogoutExtension', $q[0]->firstChild->localName);

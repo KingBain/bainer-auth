@@ -50,11 +50,11 @@ class ModuleTest extends TestCase
             'baseurlpath' => 'https://example.com/simplesaml/',
         ], '', 'simplesaml');
         $this->assertEquals(
-            'https://example.com/simplesaml/module.php/module/script.php',
+            'https://example.com/simplesaml/' . GATEWAY_TEST_MODULE_PREFIX . 'module/script.php',
             Module::getModuleURL('module/script.php'),
         );
         $this->assertEquals(
-            'https://example.com/simplesaml/module.php/module/script.php?param1=value1&param2=value2',
+            'https://example.com/simplesaml/' . GATEWAY_TEST_MODULE_PREFIX . 'module/script.php?param1=value1&param2=value2',
             Module::getModuleURL('module/script.php', [
                 'param1' => 'value1',
                 'param2' => 'value2',
