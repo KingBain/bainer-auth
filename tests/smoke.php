@@ -101,7 +101,7 @@ $menu = new SimpleSAML\Module\admin\Controller\Menu();
 $menu->addOption('logout', '/logout-test', 'Log out');
 $menu->insert($editor);
 $editorHtml = $editor->getTwig()->render('branding.twig', $editor->data + $context);
-foreach (['gateway-brand', 'frontpage-menu', '/admin/test', '/logout-test', '/accessui/branding" aria-current="page"', 'id="settings"'] as $marker) {
+foreach (['gateway-brand', 'frontpage-menu', '/admin/test', '/logout-test', '/module.php/accessui/branding" aria-current="page"', 'id="settings"'] as $marker) {
     if (!str_contains($editorHtml, $marker)) throw new RuntimeException("Missing editor navigation: $marker");
 }
 echo "Offline smoke checks passed.\n";
