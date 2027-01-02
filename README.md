@@ -27,9 +27,9 @@ For the gateway, stage both module directories with the matching overlay and web
 
 Each push to `main` builds the installation ZIP. To rebuild manually, open [Build WHC distribution](https://github.com/KingBain/bainer-auth/actions/workflows/distribution.yml), choose **Run workflow**, select the branch and run it. For a live installation, use a commit whose PR checks passed.
 
-Download **bainer-auth-whc.zip** from the successful run summary within 30 days. Compare its SHA-256 with the summary if needed. Upload the ZIP directly to cPanel. It contains the gateway, locked production dependencies, assets, Apache rules and an example settings file. The workflow never deploys to the host. For a running site, follow [the upgrade procedure](#upgrading-an-existing-whc-installation).
+Download **deployment-pkg.zip** from the successful run summary within 30 days. Compare its SHA-256 with the summary if needed. Upload the ZIP directly to cPanel. It contains the gateway, locked production dependencies, assets, Apache rules and an example settings file. The workflow never deploys to the host. For a running site, follow [the upgrade procedure](#upgrading-an-existing-whc-installation).
 
-To reproduce locally in a clean checkout with PHP 8.4, the host extensions listed below plus PDO SQLite, Composer 2, Git, zip and unzip, run `bash .github/scripts/build-distribution.sh`. The output is `dist/bainer-auth-whc.zip`.
+To reproduce locally in a clean checkout with PHP 8.4, the host extensions listed below plus PDO SQLite, Composer 2, Git, zip and unzip, run `bash .github/scripts/build-distribution.sh`. The output is `dist/deployment-pkg.zip`.
 
 ## WHC installation
 

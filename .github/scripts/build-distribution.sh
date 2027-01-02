@@ -5,7 +5,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 site="$work/site"
 app="$site/app"
-archive="$work/bainer-auth-whc.zip"
+archive="$work/deployment-pkg.zip"
 
 mkdir "$site"
 cp -a ssP "$app"
@@ -58,4 +58,4 @@ php tests/smoke.php "$check/app" | tee "$work/smoke.log"
 grep -Fxq 'Offline smoke checks passed.' "$work/smoke.log"
 mkdir -p dist
 mv "$archive" dist/
-sha256sum dist/bainer-auth-whc.zip
+sha256sum dist/deployment-pkg.zip
