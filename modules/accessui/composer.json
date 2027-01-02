@@ -7,7 +7,7 @@
         "php": "^8.3",
         "ext-gd": "*",
         "ext-mbstring": "*",
-        "simplesamlphp/composer-module-installer": "^1.7",
+        "simplesamlphp/composer-module-installer": "^2.0",
         "simplesamlphp/simplesamlphp": "^2.5.6"
     },
     "autoload": {"psr-4": {"SimpleSAML\\Module\\accessui\\": "src/"}},
