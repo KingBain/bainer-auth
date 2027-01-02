@@ -1,4 +1,4 @@
-name: Build WHC distribution
+name: Build deployment package
 
 on:
   push:

@@ -4,7 +4,7 @@ OpenID Connect provider for **https://auth.bainer.ca** on WHC shared hosting. Th
 
 ## Source layout
 
-For a cPanel installation, download [the WHC distribution](#build-the-whc-distribution). Keep the source checkout outside the web root.
+For a cPanel installation, download [the deployment package](#build-deployment-package). Keep the source checkout outside the web root.
 
 - `ssP/` holds the complete [SimpleSAMLphp v2.5.6 source](https://github.com/simplesamlphp/simplesamlphp/tree/fb4e0f9d5c7f303c4a9e24cd2af04c9545b50459) at commit `fb4e0f9d5c7f303c4a9e24cd2af04c9545b50459`. It is tracked directly in Git. Its nested workflows are upstream reference files.
 - `modules/` holds our accessui and sociallogin modules. Their runtime destination is the application's modules directory alongside the built-in modules.
@@ -23,9 +23,9 @@ The [module workflow](.github/workflows/module-zips.yml) tests each extracted ar
 
 For the gateway, stage both module directories with the matching overlay and webroot. The gateway keeps its existing private branding directory and redirects old editor and media links. The native editor URL is `/module.php/accessui/branding`. Site artwork and custom styles remain in the overlay.
 
-## Build the WHC distribution
+## Build deployment package
 
-Each push to `main` builds the installation ZIP. To rebuild manually, open [Build WHC distribution](https://github.com/KingBain/bainer-auth/actions/workflows/distribution.yml), choose **Run workflow**, select the branch and run it. For a live installation, use a commit whose PR checks passed.
+Each push to `main` builds the installation ZIP. To rebuild manually, open [Build deployment package](https://github.com/KingBain/bainer-auth/actions/workflows/distribution.yml), choose **Run workflow**, select the branch and run it. For a live installation, use a commit whose PR checks passed.
 
 Download **deployment-pkg.zip** from the successful run summary within 30 days. Compare its SHA-256 with the summary if needed. Upload the ZIP directly to cPanel. It contains the gateway, locked production dependencies, assets, Apache rules and an example settings file. The workflow never deploys to the host. For a running site, follow [the upgrade procedure](#upgrading-an-existing-whc-installation).
 
