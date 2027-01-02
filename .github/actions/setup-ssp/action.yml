@@ -1,5 +1,5 @@
 name: Prepare SSP test tools
-description: Install the upstream development lockfile in the runner checkout
+description: Install the upstream development lockfile in a disposable copy
 inputs:
   coverage:
     description: PHP coverage driver
@@ -13,10 +13,11 @@ runs:
         extensions: bcmath, curl, dom, gd, gmp, intl, mbstring, mysql, pdo_sqlite, soap, sodium, xml
         tools: composer:v2
         coverage: ${{ inputs.coverage }}
-        ini-values: pcov.directory=${{ github.workspace }}/ssP
+        ini-values: pcov.directory=${{ runner.temp }}/ssP
     - shell: bash
-      working-directory: ssP
       run: |
+        cp -a ssP "$RUNNER_TEMP/ssP"
+        cd "$RUNNER_TEMP/ssP"
         cp config/config.php.dist config/config.php
         sudo install -d -o "$(id -u)" -g "$(id -g)" /var/cache/simplesamlphp
         export COMPOSER_ROOT_VERSION="$(composer config extra.branch-alias.dev-master)"

@@ -24,10 +24,12 @@ jobs:
         with:
           coverage: pcov
       - name: Measure SSP test coverage
-        working-directory: ssP
+        working-directory: ${{ runner.temp }}/ssP
         run: |
           vendor/bin/phpunit --coverage-text --coverage-clover "$RUNNER_TEMP/clover.xml"
           test -s "$RUNNER_TEMP/clover.xml"
+          # Use checkout-relative source paths in the uploaded coverage report.
+          sed -i "s|$RUNNER_TEMP/ssP/|ssP/|g" "$RUNNER_TEMP/clover.xml"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ssp-coverage

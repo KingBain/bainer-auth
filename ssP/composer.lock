@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "108b0d135f591433193a32675c237fce",
+    "content-hash": "640aa7d9d46153307080136e6e1def60",
     "packages": [
         {
             "name": "gettext/gettext",
-            "version": "v5.8.0",
+            "version": "v5.7.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-gettext/Gettext.git",
-                "reference": "f38d7e160a53dd04525d85c919e0f89cf0244a41"
+                "reference": "543d1a4f1000400e121c54b3d23142388ac4e6f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-gettext/Gettext/zipball/f38d7e160a53dd04525d85c919e0f89cf0244a41",
-                "reference": "f38d7e160a53dd04525d85c919e0f89cf0244a41",
+                "url": "https://api.github.com/repos/php-gettext/Gettext/zipball/543d1a4f1000400e121c54b3d23142388ac4e6f3",
+                "reference": "543d1a4f1000400e121c54b3d23142388ac4e6f3",
                 "shasum": ""
             },
             "require": {
@@ -64,7 +64,7 @@
             "support": {
                 "email": "oom@oscarotero.com",
                 "issues": "https://github.com/php-gettext/Gettext/issues",
-                "source": "https://github.com/php-gettext/Gettext/tree/v5.8.0"
+                "source": "https://github.com/php-gettext/Gettext/tree/v5.7.4"
             },
             "funding": [
                 {
@@ -80,8 +80,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-21T18:38:10+00:00",
-            "published-time": "2026-12-21T18:38:55+00:00"
+            "time": "2026-11-20T19:26:10+00:00"
         },
         {
             "name": "gettext/languages",
@@ -156,21 +155,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-02-23T14:05:50+00:00",
-            "published-time": "2026-02-23T14:07:59+00:00"
+            "time": "2026-02-23T14:05:50+00:00"
         },
         {
             "name": "gettext/php-scanner",
-            "version": "v2.1.1",
+            "version": "v2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-gettext/PHP-Scanner.git",
-                "reference": "4d52c6b3e64c1ededbc51ab06fddc5608aae527f"
+                "reference": "c603659f287358f9feb0f9033c2cb92b516fc7ba"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-gettext/PHP-Scanner/zipball/4d52c6b3e64c1ededbc51ab06fddc5608aae527f",
-                "reference": "4d52c6b3e64c1ededbc51ab06fddc5608aae527f",
+                "url": "https://api.github.com/repos/php-gettext/PHP-Scanner/zipball/c603659f287358f9feb0f9033c2cb92b516fc7ba",
+                "reference": "c603659f287358f9feb0f9033c2cb92b516fc7ba",
                 "shasum": ""
             },
             "require": {
@@ -214,10 +212,9 @@
             "support": {
                 "email": "oom@oscarotero.com",
                 "issues": "https://github.com/php-gettext/PHP-Scanner/issues",
-                "source": "https://github.com/php-gettext/PHP-Scanner/tree/v2.1.1"
+                "source": "https://github.com/php-gettext/PHP-Scanner/tree/v2.1.0"
             },
-            "time": "2026-12-21T18:07:06+00:00",
-            "published-time": "2026-12-21T18:08:46+00:00"
+            "time": "2026-11-23T17:42:59+00:00"
         },
         {
             "name": "gettext/translator",
@@ -412,8 +409,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-06T00:13:29+00:00",
-            "published-time": "2026-12-06T00:14:35+00:00"
+            "time": "2026-12-06T00:13:29+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -470,8 +466,7 @@
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
                 "source": "https://github.com/nikic/PHP-Parser/tree/v5.10.0"
             },
-            "time": "2026-11-28T17:47:43+00:00",
-            "published-time": "2026-11-28T17:48:41+00:00"
+            "time": "2026-11-28T17:47:43+00:00"
         },
         {
             "name": "nyholm/psr7",
@@ -549,8 +544,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-26T08:19:16+00:00",
-            "published-time": "2026-11-26T08:20:50+00:00"
+            "time": "2026-11-26T08:19:16+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -673,16 +667,16 @@
         },
         {
             "name": "phpmailer/phpmailer",
-            "version": "v7.5.3",
+            "version": "v7.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPMailer/PHPMailer.git",
-                "reference": "8329e383f55ed60ac0b877fcc8d319ac0c7ceb44"
+                "reference": "1e4667f4341d9c084a5ab1f1cb8399f99f5a6741"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/8329e383f55ed60ac0b877fcc8d319ac0c7ceb44",
-                "reference": "8329e383f55ed60ac0b877fcc8d319ac0c7ceb44",
+                "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/1e4667f4341d9c084a5ab1f1cb8399f99f5a6741",
+                "reference": "1e4667f4341d9c084a5ab1f1cb8399f99f5a6741",
                 "shasum": ""
             },
             "require": {
@@ -743,7 +737,7 @@
             "description": "PHPMailer is a full-featured email creation and transfer class for PHP",
             "support": {
                 "issues": "https://github.com/PHPMailer/PHPMailer/issues",
-                "source": "https://github.com/PHPMailer/PHPMailer/tree/v7.5.3"
+                "source": "https://github.com/PHPMailer/PHPMailer/tree/v7.5.0"
             },
             "funding": [
                 {
@@ -751,8 +745,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-29T17:40:06+00:00",
-            "published-time": "2026-12-29T18:45:43+00:00"
+            "time": "2026-12-07T09:11:57+00:00"
         },
         {
             "name": "phpseclib/phpseclib",
@@ -959,8 +952,7 @@
                 "issues": "https://github.com/php-fig/clock/issues",
                 "source": "https://github.com/php-fig/clock/tree/1.0.0"
             },
-            "time": "2022-11-25T14:36:26+00:00",
-            "published-time": "2022-11-25T14:59:22+00:00"
+            "time": "2022-11-25T14:36:26+00:00"
         },
         {
             "name": "psr/container",
@@ -1118,8 +1110,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-factory"
             },
-            "time": "2024-04-15T12:06:14+00:00",
-            "published-time": "2024-05-10T07:32:19+00:00"
+            "time": "2024-04-15T12:06:14+00:00"
         },
         {
             "name": "psr/http-message",
@@ -1172,8 +1163,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-message/tree/2.0"
             },
-            "time": "2023-04-04T09:54:51+00:00",
-            "published-time": "2023-04-04T09:55:35+00:00"
+            "time": "2023-04-04T09:54:51+00:00"
         },
         {
             "name": "psr/log",
@@ -1419,21 +1409,20 @@
                 "issues": "https://github.com/simplesamlphp/composer-xmlprovider-installer/issues",
                 "source": "https://github.com/simplesamlphp/composer-xmlprovider-installer/tree/v1.3.1"
             },
-            "time": "2026-06-10T19:16:24+00:00",
-            "published-time": "2026-06-10T19:17:00+00:00"
+            "time": "2026-06-10T19:16:24+00:00"
         },
         {
             "name": "simplesamlphp/saml2",
-            "version": "v6.3.7",
+            "version": "v6.3.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/simplesamlphp/saml2.git",
-                "reference": "49b92a5b17603326cee7c8fd8a58fd1ea0dc00ba"
+                "reference": "8599559f4dad8aca9ff1fef9da8216b16a39982f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/simplesamlphp/saml2/zipball/49b92a5b17603326cee7c8fd8a58fd1ea0dc00ba",
-                "reference": "49b92a5b17603326cee7c8fd8a58fd1ea0dc00ba",
+                "url": "https://api.github.com/repos/simplesamlphp/saml2/zipball/8599559f4dad8aca9ff1fef9da8216b16a39982f",
+                "reference": "8599559f4dad8aca9ff1fef9da8216b16a39982f",
                 "shasum": ""
             },
             "require": {
@@ -1496,10 +1485,9 @@
             "description": "SAML2 PHP library from SimpleSAMLphp",
             "support": {
                 "issues": "https://github.com/simplesamlphp/saml2/issues",
-                "source": "https://github.com/simplesamlphp/saml2/tree/v6.3.7"
+                "source": "https://github.com/simplesamlphp/saml2/tree/v6.3.6"
             },
-            "time": "2026-12-21T20:12:33+00:00",
-            "published-time": "2026-12-24T21:12:48+00:00"
+            "time": "2026-12-14T20:50:00+00:00"
         },
         {
             "name": "simplesamlphp/saml2-legacy",
@@ -1558,16 +1546,16 @@
         },
         {
             "name": "simplesamlphp/simplesamlphp-assets-base",
-            "version": "v2.6.3",
+            "version": "v2.5.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/simplesamlphp/simplesamlphp-assets-base.git",
-                "reference": "ebd08bdd7b3e50cf3520a4adf652fdb28e7cd9dd"
+                "reference": "6c65cfe90415e2922a9a2ace2bbb72761525fa35"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/simplesamlphp/simplesamlphp-assets-base/zipball/ebd08bdd7b3e50cf3520a4adf652fdb28e7cd9dd",
-                "reference": "ebd08bdd7b3e50cf3520a4adf652fdb28e7cd9dd",
+                "url": "https://api.github.com/repos/simplesamlphp/simplesamlphp-assets-base/zipball/6c65cfe90415e2922a9a2ace2bbb72761525fa35",
+                "reference": "6c65cfe90415e2922a9a2ace2bbb72761525fa35",
                 "shasum": ""
             },
             "require": {
@@ -1588,23 +1576,22 @@
             "description": "Assets for the SimpleSAMLphp main repository",
             "support": {
                 "issues": "https://github.com/simplesamlphp/simplesamlphp-assets-base/issues",
-                "source": "https://github.com/simplesamlphp/simplesamlphp-assets-base/tree/v2.6.3"
+                "source": "https://github.com/simplesamlphp/simplesamlphp-assets-base/tree/v2.5.15"
             },
-            "time": "2026-12-27T04:13:08+00:00",
-            "published-time": "2026-12-27T04:13:13+00:00"
+            "time": "2026-05-31T03:32:51+00:00"
         },
         {
             "name": "simplesamlphp/xml-common",
-            "version": "v2.8.5",
+            "version": "v2.8.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/simplesamlphp/xml-common.git",
-                "reference": "d69a18e5ebf17711413906e00a650007b58f9a83"
+                "reference": "817b11d976abe35979afd2f8985b3a157f85f2ef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/simplesamlphp/xml-common/zipball/d69a18e5ebf17711413906e00a650007b58f9a83",
-                "reference": "d69a18e5ebf17711413906e00a650007b58f9a83",
+                "url": "https://api.github.com/repos/simplesamlphp/xml-common/zipball/817b11d976abe35979afd2f8985b3a157f85f2ef",
+                "reference": "817b11d976abe35979afd2f8985b3a157f85f2ef",
                 "shasum": ""
             },
             "require": {
@@ -1663,21 +1650,20 @@
                 "issues": "https://github.com/simplesamlphp/xml-common/issues",
                 "source": "https://github.com/simplesamlphp/xml-common"
             },
-            "time": "2026-12-15T20:14:10+00:00",
-            "published-time": "2026-12-15T20:18:10+00:00"
+            "time": "2026-12-11T20:50:51+00:00"
         },
         {
             "name": "simplesamlphp/xml-security",
-            "version": "v2.3.3",
+            "version": "v2.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/simplesamlphp/xml-security.git",
-                "reference": "035d24948f385a5f010c69def66dc143c2609536"
+                "reference": "f32d5868220393663366d755763f4b3fd1853006"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/simplesamlphp/xml-security/zipball/035d24948f385a5f010c69def66dc143c2609536",
-                "reference": "035d24948f385a5f010c69def66dc143c2609536",
+                "url": "https://api.github.com/repos/simplesamlphp/xml-security/zipball/f32d5868220393663366d755763f4b3fd1853006",
+                "reference": "f32d5868220393663366d755763f4b3fd1853006",
                 "shasum": ""
             },
             "require": {
@@ -1731,10 +1717,9 @@
             ],
             "support": {
                 "issues": "https://github.com/simplesamlphp/xml-security/issues",
-                "source": "https://github.com/simplesamlphp/xml-security/tree/v2.3.3"
+                "source": "https://github.com/simplesamlphp/xml-security/tree/v2.3.2"
             },
-            "time": "2026-12-23T11:28:51+00:00",
-            "published-time": "2026-12-23T11:29:12+00:00"
+            "time": "2026-11-21T19:32:48+00:00"
         },
         {
             "name": "simplesamlphp/xml-soap",
@@ -1787,8 +1772,7 @@
                 "issues": "https://github.com/simplesamlphp/xml-soap/issues",
                 "source": "https://github.com/simplesamlphp/xml-soap/tree/v2.3.0"
             },
-            "time": "2026-02-17T20:22:50+00:00",
-            "published-time": "2026-02-17T20:23:09+00:00"
+            "time": "2026-02-17T20:22:50+00:00"
         },
         {
             "name": "symfony/cache",
@@ -2303,8 +2287,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00",
-            "published-time": "2026-11-04T11:25:34+00:00"
+            "time": "2026-09-16T14:15:10+00:00"
         },
         {
             "name": "symfony/error-handler",
@@ -3620,8 +3603,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-10T16:19:22+00:00",
-            "published-time": "2026-04-26T14:44:50+00:00"
+            "time": "2026-04-10T16:19:22+00:00"
         },
         {
             "name": "symfony/polyfill-intl-grapheme",
@@ -3961,8 +3943,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T12:29:41+00:00",
-            "published-time": "2026-12-05T15:40:28+00:00"
+            "time": "2026-12-05T12:29:41+00:00"
         },
         {
             "name": "symfony/polyfill-php80",
@@ -4046,8 +4027,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-25T15:50:05+00:00",
-            "published-time": "2026-09-30T10:23:35+00:00"
+            "time": "2026-09-25T15:50:05+00:00"
         },
         {
             "name": "symfony/polyfill-php82",
@@ -4127,8 +4107,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-25T15:50:05+00:00",
-            "published-time": "2026-09-30T10:23:32+00:00"
+            "time": "2026-09-25T15:50:05+00:00"
         },
         {
             "name": "symfony/polyfill-php83",
@@ -5096,16 +5075,16 @@
         },
         {
             "name": "twig/intl-extra",
-            "version": "v3.32.0",
+            "version": "v3.31.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/intl-extra.git",
-                "reference": "a89c97f89676265df74a1a2ed83acac942a8af24"
+                "reference": "dd065c6d2ae1b63c5b88ebd2c23b98e1cd6a201a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/intl-extra/zipball/a89c97f89676265df74a1a2ed83acac942a8af24",
-                "reference": "a89c97f89676265df74a1a2ed83acac942a8af24",
+                "url": "https://api.github.com/repos/twigphp/intl-extra/zipball/dd065c6d2ae1b63c5b88ebd2c23b98e1cd6a201a",
+                "reference": "dd065c6d2ae1b63c5b88ebd2c23b98e1cd6a201a",
                 "shasum": ""
             },
             "require": {
@@ -5144,7 +5123,7 @@
                 "twig"
             ],
             "support": {
-                "source": "https://github.com/twigphp/intl-extra/tree/v3.32.0"
+                "source": "https://github.com/twigphp/intl-extra/tree/v3.31.0"
             },
             "funding": [
                 {
@@ -5156,21 +5135,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-19T18:42:50+00:00",
-            "published-time": "2026-12-19T18:44:06+00:00"
+            "time": "2026-11-23T16:18:07+00:00"
         },
         {
             "name": "twig/twig",
-            "version": "v3.32.1",
+            "version": "v3.31.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
+                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
-                "reference": "8e37d923b298a6a82023b741ec49db46bf443689",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
+                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
                 "shasum": ""
             },
             "require": {
@@ -5225,7 +5203,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
+                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
             },
             "funding": [
                 {
@@ -5237,8 +5215,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-21T07:59:46+00:00",
-            "published-time": "2026-12-21T08:00:16+00:00"
+            "time": "2026-11-24T12:48:40+00:00"
         },
         {
             "name": "webmozart/assert",
@@ -5691,16 +5668,16 @@
         },
         {
             "name": "mikey179/vfsstream",
-            "version": "v1.6.13",
+            "version": "v1.6.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bovigo/vfsStream.git",
-                "reference": "516eb092b620059d42965d114507ae069ab968d3"
+                "reference": "fe695ec993e0a55c3abdda10a9364eb31c6f1bf0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bovigo/vfsStream/zipball/516eb092b620059d42965d114507ae069ab968d3",
-                "reference": "516eb092b620059d42965d114507ae069ab968d3",
+                "url": "https://api.github.com/repos/bovigo/vfsStream/zipball/fe695ec993e0a55c3abdda10a9364eb31c6f1bf0",
+                "reference": "fe695ec993e0a55c3abdda10a9364eb31c6f1bf0",
                 "shasum": ""
             },
             "require": {
@@ -5739,8 +5716,7 @@
                 "source": "https://github.com/bovigo/vfsStream/tree/master",
                 "wiki": "https://github.com/bovigo/vfsStream/wiki"
             },
-            "time": "2026-12-17T08:23:42+00:00",
-            "published-time": "2026-12-17T08:25:12+00:00"
+            "time": "2024-08-29T18:43:31+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -6717,16 +6693,16 @@
         },
         {
             "name": "predis/predis",
-            "version": "v3.9.0",
+            "version": "v3.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/predis/predis.git",
-                "reference": "96e4f89bcf20ddb516b124d77f7138b8e9a8e330"
+                "reference": "3eb6e58b2719ce9d0fe1b91e426b992f4756d339"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/predis/predis/zipball/96e4f89bcf20ddb516b124d77f7138b8e9a8e330",
-                "reference": "96e4f89bcf20ddb516b124d77f7138b8e9a8e330",
+                "url": "https://api.github.com/repos/predis/predis/zipball/3eb6e58b2719ce9d0fe1b91e426b992f4756d339",
+                "reference": "3eb6e58b2719ce9d0fe1b91e426b992f4756d339",
                 "shasum": ""
             },
             "require": {
@@ -6740,8 +6716,7 @@
                 "phpunit/phpunit": "^8.0 || ^9.6"
             },
             "suggest": {
-                "ext-relay": "Faster connection with in-memory caching (>=0.6.2)",
-                "open-telemetry/api": "Export client metrics using OpenTelemetry (>=1.1, requires PHP >=8.1)"
+                "ext-relay": "Faster connection with in-memory caching (>=0.6.2)"
             },
             "type": "library",
             "autoload": {
@@ -6769,7 +6744,7 @@
             ],
             "support": {
                 "issues": "https://github.com/predis/predis/issues",
-                "source": "https://github.com/predis/predis/tree/v3.9.0"
+                "source": "https://github.com/predis/predis/tree/v3.8.1"
             },
             "funding": [
                 {
@@ -6777,8 +6752,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-28T18:40:13+00:00",
-            "published-time": "2026-12-28T18:41:27+00:00"
+            "time": "2026-12-14T01:38:08+00:00"
         },
         {
             "name": "sebastian/cli-parser",
@@ -8622,5 +8596,5 @@
         "ext-curl": "*",
         "ext-pdo_sqlite": "*"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
